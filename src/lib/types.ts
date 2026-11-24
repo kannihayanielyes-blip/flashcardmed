@@ -42,14 +42,20 @@ export interface Qcm {
   created_at: string;
 }
 
-export interface WebSource {
+export interface SummarySection {
+  heading: string;
+  content: string;
+  key_points: string[];
+}
+
+export interface Summary {
   id: string;
   course_id: string;
   user_id: string;
-  title: string;
-  url: string | null;
-  snippet: string | null;
+  intro: string;
+  sections: SummarySection[];
+  must_remember: string[];
   created_at: string;
 }
 
-export type GenerateType = "flashcards" | "qcm";
+export type GenerateType = "flashcards" | "qcm" | "summary";

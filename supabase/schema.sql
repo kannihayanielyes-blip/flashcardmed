@@ -51,14 +51,14 @@ create table if not exists public.qcms (
   created_at timestamptz not null default now()
 );
 
--- Sources web trouvées par l'IA pour enrichir un cours
-create table if not exists public.sources (
+-- Fiche de synthèse Pareto par cours (une seule par cours : régénérée = remplacée)
+create table if not exists public.summaries (
   id uuid primary key default gen_random_uuid(),
-  course_id uuid not null references public.courses(id) on delete cascade,
+  course_id uuid not null unique references public.courses(id) on delete cascade,
   user_id uuid not null references auth.users(id) on delete cascade default auth.uid(),
-  title text not null,
-  url text,
-  snippet text,
+  intro text not null,              -- 2-3 phrases de contexte
+  sections jsonb not null,          -- [{"heading","content","key_points":[...]}]
+  must_remember jsonb not null,     -- ["l'absolu à retenir", ...]
   created_at timestamptz not null default now()
 );
 
@@ -70,7 +70,7 @@ alter table public.courses enable row level security;
 alter table public.folders enable row level security;
 alter table public.flashcards enable row level security;
 alter table public.qcms enable row level security;
-alter table public.sources enable row level security;
+alter table public.summaries enable row level security;
 
 create policy "folders: owner all" on public.folders
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
@@ -84,7 +84,7 @@ create policy "flashcards: owner all" on public.flashcards
 create policy "qcms: owner all" on public.qcms
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
-create policy "sources: owner all" on public.sources
+create policy "summaries: owner all" on public.summaries
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 -- ============================================

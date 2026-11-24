@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { DEMO_COOKIE } from "@/lib/demo-constants";
-import type { Course, Flashcard, Folder, Qcm, WebSource } from "@/lib/types";
+import type { Course, Flashcard, Folder, Qcm, Summary } from "@/lib/types";
 
 // Mode démo : activé en se connectant avec test@gmail.com / 0203.
 // Permet d'explorer l'interface sans Supabase ni OpenRouter configurés.
@@ -250,51 +250,107 @@ const annalesQcms: Qcm[] = [
   },
 ];
 
-const cardioSources: WebSource[] = [
-  {
-    id: "s1",
-    course_id: "demo-course",
-    user_id: "demo",
-    title: "HAS — Prise en charge de l'insuffisance cardiaque",
-    url: "https://www.has-sante.fr/jcms/p_3164880/fr/insuffisance-cardiaque",
-    snippet:
-      "Recommandations officielles françaises : diagnostic, classification, traitement médicamenteux et suivi.",
-    created_at: now,
-  },
-  {
-    id: "s2",
-    course_id: "demo-course",
-    user_id: "demo",
-    title: "ESC Guidelines 2021 — Heart Failure",
-    url: "https://academic.oup.com/eurheartj/article/42/36/3599/6358045",
-    snippet:
-      "Référence européenne sur l'IC : définitions des phénotypes (HFrEF, HFmrEF, HFpEF) et les 4 piliers thérapeutiques.",
-    created_at: now,
-  },
-  {
-    id: "s3",
-    course_id: "demo-course",
-    user_id: "demo",
-    title: "Collège des Enseignants de Cardiologie — UE Insuffisance cardiaque",
-    url: null,
-    snippet:
-      "Chapitre du référentiel de 2e cycle (DFGSM/DFASM) : l'item exact tombable au concours. Cherche « Collège cardiologie insuffisance cardiaque PDF ».",
-    created_at: now,
-  },
-];
+const cardioSummary: Summary = {
+  id: "sum1",
+  course_id: "demo-course",
+  user_id: "demo",
+  intro:
+    "L'insuffisance cardiaque (IC) est l'incapacité du cœur à assurer un débit adapté aux besoins de l'organisme. C'est l'un des items les plus rentables du concours : la classification par la FEVG et les 4 piliers thérapeutiques structurent tout le chapitre.",
+  sections: [
+    {
+      heading: "Définition et physiopathologie",
+      content:
+        "L'IC est définie par l'incapacité du cœur à fournir un débit cardiaque suffisant, ou à n'y parvenir qu'au prix d'une élévation des pressions de remplissage. On distingue l'IC gauche (stase pulmonaire : dyspnée) de l'IC droite (stase veineuse systémique : œdèmes, turgescence jugulaire). La réponse neuro-hormonale (système rénine-angiotensine-aldostérone, sympathique) aggrave le remodelage ventriculaire — c'est la cible des traitements de fond.",
+      key_points: [
+        "IC = débit insuffisant ou pressions de remplissage élevées",
+        "Gauche → poumons ; droite → stase systémique",
+        "L'activation SRAA/sympathique aggrave le remodelage",
+      ],
+    },
+    {
+      heading: "Classification par la FEVG",
+      content:
+        "La fraction d'éjection ventriculaire gauche classe l'IC en trois phénotypes : FEVG ≤ 40 % = IC à FEVG altérée (ICrEF/HFrEF), 41-49 % = FEVG modérément réduite (HFmrEF), ≥ 50 % = FEVG préservée (HFpEF). Cette classification guide le traitement : les preuves pronostiques concernent surtout l'ICrEF.",
+      key_points: [
+        "≤ 40 % = HFrEF · 41-49 % = HFmrEF · ≥ 50 % = HFpEF",
+        "Les traitements de référence ont leurs preuves dans l'HFrEF",
+      ],
+    },
+    {
+      heading: "Diagnostic : clinique + BNP + échographie",
+      content:
+        "La dyspnée d'effort, l'orthopnée et les DPN orientent cliniquement. Le BNP ou NT-proBNP a une forte valeur prédictive négative : un BNP normal rend l'IC improbable. L'échographie cardiaque confirme, mesure la FEVG et cherche la cause (valvulopathie, séquelle d'IDM…). La sévérité se cote par la classification NYHA (I : aucune limitation → IV : symptômes au repos).",
+      key_points: [
+        "BNP normal → IC très improbable (VPN élevée)",
+        "Échographie = examen clé (FEVG + cause)",
+        "NYHA I→IV cote la sévérité fonctionnelle",
+      ],
+    },
+    {
+      heading: "Traitement : les 4 piliers de l'ICrEF",
+      content:
+        "Quatre classes ont démontré un bénéfice pronostique dans l'IC à FEVG altérée : IEC ou ARNI (sacubitril-valsartan), bêta-bloquants, antagonistes des récepteurs minéralocorticoïdes (spironolactone), inhibiteurs de SGLT2 (dapagliflozine, empagliflozine). Le furosémide soulage les symptômes congestifs mais n'a aucun bénéfice pronostique — nuance classique au concours.",
+      key_points: [
+        "4 piliers pronostiques : ARNI/IEC + BB + ARM + iSGLT2",
+        "Furosémide = symptomatique uniquement",
+      ],
+    },
+  ],
+  must_remember: [
+    "FEVG ≤ 40 % définit l'ICrEF, ≥ 50 % l'ICpEF — seuil tombable au concours.",
+    "BNP/NT-proBNP normal exclut pratiquement le diagnostic.",
+    "NYHA IV = symptômes au repos ; NYHA II = efforts importants.",
+    "Les 4 piliers pronostiques : ARNI/IEC, bêta-bloquant, ARM, iSGLT2.",
+    "Le furosémide soulage mais ne prolonge pas la survie.",
+  ],
+  created_at: now,
+};
 
-const annalesSources: WebSource[] = [
-  {
-    id: "sa1",
-    course_id: "demo-annales",
-    user_id: "demo",
-    title: "Collège des Anatomistes — Membre supérieur (référentiel R2C)",
-    url: null,
-    snippet:
-      "Les items d'anatomie du membre supérieur du référentiel de 1re année, fréquents aux concours PASS/LAS.",
-    created_at: now,
-  },
-];
+const annalesSummary: Summary = {
+  id: "sum2",
+  course_id: "demo-annales",
+  user_id: "demo",
+  intro:
+    "L'anatomie du membre supérieur est un classique des annales PASS : le plexus brachial, le canal carpien et les rapports vasculo-nerveux concentrent l'essentiel des questions.",
+  sections: [
+    {
+      heading: "Plexus brachial : l'origine de toute l'innervation",
+      content:
+        "Le plexus brachial naît des racines C5 à T1 et chemine dans l'aisselle autour de l'artère axillaire. Il donne les trois nerfs majeurs du membre : le nerf médian, le nerf ulnaire (cubital) et le nerf radial. Une lésion du nerf radial entraîne l'impossibilité d'extension du poignet — la « main tombante » caractéristique.",
+      key_points: [
+        "Racines C5-T1, trajet axillaire",
+        "3 nerfs majeurs : médian, ulnaire, radial",
+        "Lésion radiale = main tombante",
+      ],
+    },
+    {
+      heading: "Canal carpien et nerf médian",
+      content:
+        "Le canal carpien contient les 9 tendons fléchisseurs (4 FDS, 4 FDP, 1 FPL) et le nerf médian. Sa compression donne le syndrome du canal carpien : paresthésies des 3 premiers doigts et de la moitié radiale du 4e. Le 5e doigt, innervé par le nerf ulnaire, est épargné — distinction tombable.",
+      key_points: [
+        "9 tendons + nerf médian",
+        "Paresthésies doigts I-III + moitié radiale du IV",
+        "Le 5e doigt (ulnaire) est épargné",
+      ],
+    },
+    {
+      heading: "Vascularisation : le trajet axillaire → brachial",
+      content:
+        "L'artère axillaire devient artère brachiale au bras, puis se divise au coude en artères radiale et ulnaire. Les rapports artère-nerfs du plexus à l'aisselle expliquent les atteintes combinées en cas de traumatisme de l'aisselle.",
+      key_points: [
+        "Axillaire → brachiale → radiale + ulnaire",
+        "Rapports étroits avec le plexus à l'aisselle",
+      ],
+    },
+  ],
+  must_remember: [
+    "Plexus brachial = racines C5 à T1.",
+    "Canal carpien = 9 tendons fléchisseurs + nerf médian.",
+    "Syndrome du canal carpien : le 5e doigt est épargné.",
+    "Lésion du nerf radial = main tombante (perte d'extension du poignet).",
+  ],
+  created_at: now,
+};
 
 export const demoFlashcardsByCourse: Record<string, Flashcard[]> = {
   "demo-course": cardioFlashcards,
@@ -306,9 +362,9 @@ export const demoQcmsByCourse: Record<string, Qcm[]> = {
   "demo-annales": annalesQcms,
 };
 
-export const demoSourcesByCourse: Record<string, WebSource[]> = {
-  "demo-course": cardioSources,
-  "demo-annales": annalesSources,
+export const demoSummariesByCourse: Record<string, Summary> = {
+  "demo-course": cardioSummary,
+  "demo-annales": annalesSummary,
 };
 
 export function demoCounts() {

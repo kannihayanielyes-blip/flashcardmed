@@ -2,17 +2,19 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Globe, Layers, ListChecks, Loader2, Sparkles } from "lucide-react";
+import { BookOpenCheck, Layers, ListChecks, Loader2, Sparkles } from "lucide-react";
 import { hasDemoCookieClient } from "@/lib/demo-constants";
 
-type Action = "flashcards" | "qcm" | "sources";
+type Action = "flashcards" | "qcm" | "summary";
 
 export function GeneratePanel({
   courseId,
   hasContent,
+  hasSummary,
 }: {
   courseId: string;
   hasContent: boolean;
+  hasSummary: boolean;
 }) {
   const router = useRouter();
   const [running, setRunning] = useState<Action | null>(null);
@@ -29,25 +31,22 @@ export function GeneratePanel({
     setRunning(action);
     setMessage(null);
     try {
-      const res = await fetch(
-        action === "sources" ? "/api/sources" : "/api/generate",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(
-            action === "sources"
-              ? { courseId }
-              : { courseId, type: action, count: action === "qcm" ? 8 : 12 }
-          ),
-        }
-      );
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          courseId,
+          type: action,
+          count: action === "qcm" ? 8 : 12,
+        }),
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "La génération a échoué");
 
-      if (action === "sources") {
+      if (action === "summary") {
         setMessage({
           kind: "info",
-          text: `${data.count} source${data.count > 1 ? "s" : ""} trouvée${data.count > 1 ? "s" : ""} (via ${data.generator}).`,
+          text: `Fiche de synthèse générée (${data.count} sections) par ${data.generator}, vérifiée par ${data.validator}.`,
         });
       } else {
         setMessage({
@@ -70,14 +69,20 @@ export function GeneratePanel({
     return (
       <section className="glass rise rounded-[24px] p-5">
         <p className="text-[14px] text-ink-soft">
-          Ce cours ne contient pas assez de texte exploitable pour générer des
-          cartes (PDF scanné ?).
+          Ce cours ne contient pas assez de texte exploitable pour générer du
+          contenu (PDF scanné ?).
         </p>
       </section>
     );
   }
 
   const buttons: { action: Action; label: string; sub: string; icon: React.ReactNode }[] = [
+    {
+      action: "summary",
+      label: hasSummary ? "Régénérer la fiche" : "Générer la fiche de synthèse",
+      sub: "Les 20 % du cours qui couvrent 80 % de l'essentiel",
+      icon: <BookOpenCheck className="h-5 w-5 text-accent" aria-hidden="true" />,
+    },
     {
       action: "flashcards",
       label: "Générer des flashcards",
@@ -90,12 +95,6 @@ export function GeneratePanel({
       sub: "8 questions type concours",
       icon: <ListChecks className="h-5 w-5 text-accent" aria-hidden="true" />,
     },
-    {
-      action: "sources",
-      label: "Trouver des sources",
-      sub: "Références web fiables",
-      icon: <Globe className="h-5 w-5 text-accent" aria-hidden="true" />,
-    },
   ];
 
   return (
@@ -107,7 +106,7 @@ export function GeneratePanel({
         </h2>
       </div>
       <p className="mt-1 text-[13px] text-ink-soft">
-        Un premier modèle génère, un second vérifie chaque carte contre le cours.
+        Un premier modèle génère, un second vérifie chaque élément contre le cours.
       </p>
 
       <div className="mt-4 space-y-2">

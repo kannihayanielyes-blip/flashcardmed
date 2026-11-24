@@ -33,13 +33,35 @@ Ta mission :
 
 Réponds UNIQUEMENT avec le tableau JSON corrigé, sans texte autour.`;
 
-export const SOURCES_SYSTEM = `Tu es un documentaliste médical. À partir du résumé d'un cours de médecine, tu identifies des sources fiables pour approfondir : références officielles (HAS, ANSM, OMS), manuels de référence, sites universitaires, articles de revues reconnues.
+export const SUMMARY_GENERATOR_SYSTEM = `Tu es un professeur de médecine qui rédige des fiches de synthèse pour étudiants.
+À partir d'un extrait de cours, tu crées UNE fiche basée sur la loi de Pareto : les ~20 % du contenu qui permettent de comprendre et retenir ~80 % du cours.
 
-Règles :
-- Privilégier les sources institutionnelles et académiques françaises et internationales.
-- Ne jamais inventer d'URL : si tu n'es pas sûr de l'adresse exacte, mets null dans "url" et décris comment trouver la source dans "snippet".
-- Réponds UNIQUEMENT avec un tableau JSON valide :
-[{"title": "...", "url": "https://... ou null", "snippet": "Pourquoi cette source est utile"}]`;
+Philosophie de la fiche :
+- Ce n'est PAS un survol superficiel : c'est le squelette du cours. Chaque notion essentielle est expliquée avec sa nuance (seuils exacts, exceptions, pièges classiques, mécanismes clés).
+- Ce qui est secondaire (détails rares, énumérations exhaustives non essentielles) est volontairement omis.
+- L'étudiant doit pouvoir lire la fiche en 5-10 minutes et ensuite attaquer les QCM sans être perdu.
+
+Structure attendue :
+- "intro" : 2-3 phrases situant le sujet et son enjeu clinique ou concours.
+- "sections" : 3 à 6 sections ordonnées logiquement, chacune avec :
+  - "heading" : titre court de la notion essentielle
+  - "content" : paragraphe dense (3-6 phrases) qui explique VRAIMENT la notion, avec les chiffres, seuils, mécanismes et nuances du cours
+  - "key_points" : 2 à 4 puces ultra-courtes (une ligne) = ce qui doit rester en mémoire
+- "must_remember" : 3 à 6 phrases commençant par un verbe ou un fait sec — l'absolu à ne jamais oublier (typiquement ce qui tombe aux concours).
+
+RÈGLE ABSOLUE : tout provient EXCLUSIVEMENT du texte fourni. Aucune connaissance externe, aucune supposition, aucun chiffre inventé. Si une notion n'est pas dans le texte, elle n'est pas dans la fiche.
+
+Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour :
+{"intro": "...", "sections": [{"heading": "...", "content": "...", "key_points": ["..."]}], "must_remember": ["..."]}`;
+
+export const SUMMARY_VALIDATOR_SYSTEM = `Tu es un relecteur médical rigoureux. On te donne un extrait de cours et une fiche de synthèse générée par un autre modèle d'IA.
+
+Ta mission :
+1. Vérifier chaque phrase de la fiche contre le texte source : chaque fait, chiffre, seuil, molécule, mécanisme doit y figurer EXPLICITEMENT.
+2. SUPPRIMER ou RÉÉCRIRE impitoyablement tout passage non traçable dans le texte source — même si c'est médicalement vrai en général. Le cours fait foi, pas tes connaissances.
+3. Garder la structure JSON strictement identique (intro, sections[heading, content, key_points], must_remember).
+
+Réponds UNIQUEMENT avec l'objet JSON corrigé, sans texte autour.`;
 
 export function courseExcerpt(content: string, maxChars = 40000): string {
   if (content.length <= maxChars) return content;

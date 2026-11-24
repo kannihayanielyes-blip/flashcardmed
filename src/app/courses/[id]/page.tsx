@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { isDemoMode, demoCourses, demoFlashcardsByCourse, demoQcmsByCourse, demoSourcesByCourse } from "@/lib/demo";
+import { isDemoMode, demoCourses, demoFlashcardsByCourse, demoQcmsByCourse, demoSummariesByCourse } from "@/lib/demo";
 import { GeneratePanel } from "@/components/generate-panel";
-import { ArrowLeft, ExternalLink, Layers, ListChecks } from "lucide-react";
-import type { Course, Flashcard, Qcm, WebSource } from "@/lib/types";
+import { ArrowLeft, BookmarkCheck, Layers, ListChecks } from "lucide-react";
+import type { Course, Flashcard, Qcm, Summary } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
   let c: Course;
   let cards: Flashcard[];
   let qcmList: Qcm[];
-  let sourceList: WebSource[];
+  let summary: Summary | null;
 
   if (demo) {
     const found = demoCourses.find((dc) => dc.id === id);
@@ -23,7 +23,7 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
     c = found;
     cards = demoFlashcardsByCourse[id] ?? [];
     qcmList = demoQcmsByCourse[id] ?? [];
-    sourceList = demoSourcesByCourse[id] ?? [];
+    summary = demoSummariesByCourse[id] ?? null;
   } else {
     const supabase = await createClient();
     const {
@@ -31,7 +31,7 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
     } = await supabase.auth.getUser();
     if (!user) redirect("/login");
 
-    const [{ data: course }, { data: flashcards }, { data: qcms }, { data: sources }] =
+    const [{ data: course }, { data: flashcards }, { data: qcms }, { data: summaries }] =
       await Promise.all([
         supabase.from("courses").select("*").eq("id", id).single(),
         supabase
@@ -45,17 +45,18 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
           .eq("course_id", id)
           .order("created_at", { ascending: false }),
         supabase
-          .from("sources")
+          .from("summaries")
           .select("*")
           .eq("course_id", id)
-          .order("created_at", { ascending: false }),
+          .order("created_at", { ascending: false })
+          .limit(1),
       ]);
 
     if (!course) notFound();
     c = course as Course;
     cards = (flashcards ?? []) as Flashcard[];
     qcmList = (qcms ?? []) as Qcm[];
-    sourceList = (sources ?? []) as WebSource[];
+    summary = (summaries?.[0] ?? null) as Summary | null;
   }
 
   return (
@@ -92,6 +93,75 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
           </p>
         </div>
 
+        {/* Fiche de synthèse Pareto */}
+        <section className="rise">
+          <h2 className="text-[18px] font-semibold tracking-tight">
+            Fiche de synthèse
+          </h2>
+          {!summary ? (
+            <p className="mt-2 text-[14px] text-ink-soft">
+              Pas encore de fiche — lance « Générer la fiche de synthèse »
+              ci-dessous : les 20&nbsp;% du cours qui couvrent 80&nbsp;% de
+              l&apos;essentiel, avec les nuances importantes.
+            </p>
+          ) : (
+            <article className="glass mt-3 rounded-[24px] p-5">
+              <p className="text-[15px] leading-relaxed text-ink-soft">
+                {summary.intro}
+              </p>
+
+              <div className="mt-5 space-y-5">
+                {summary.sections.map((s, i) => (
+                  <section key={i}>
+                    <h3 className="flex items-center gap-2 text-[16px] font-semibold tracking-tight">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-[12px] font-bold text-accent-deep">
+                        {i + 1}
+                      </span>
+                      {s.heading}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
+                      {s.content}
+                    </p>
+                    {s.key_points.length > 0 && (
+                      <ul className="mt-2.5 space-y-1.5">
+                        {s.key_points.map((p, j) => (
+                          <li
+                            key={j}
+                            className="flex items-start gap-2 text-[14px] leading-snug"
+                          >
+                            <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+              </div>
+
+              {summary.must_remember.length > 0 && (
+                <div className="mt-6 rounded-[18px] bg-accent/8 p-4 ring-1 ring-accent/15">
+                  <h3 className="flex items-center gap-2 text-[15px] font-semibold text-accent-deep">
+                    <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
+                    À retenir absolument
+                  </h3>
+                  <ul className="mt-2.5 space-y-2">
+                    {summary.must_remember.map((m, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-2 text-[14px] font-medium leading-snug"
+                      >
+                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-deep" />
+                        {m}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </article>
+          )}
+        </section>
+
         {/* Actions de révision */}
         <div className="rise grid grid-cols-2 gap-3">
           <Link
@@ -126,46 +196,8 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
         <GeneratePanel
           courseId={c.id}
           hasContent={demo || Boolean(c.content && c.content.length > 200)}
+          hasSummary={summary !== null}
         />
-
-        {/* Sources web */}
-        <section className="rise">
-          <h2 className="text-[18px] font-semibold tracking-tight">
-            Sources pour approfondir
-          </h2>
-          {sourceList.length === 0 ? (
-            <p className="mt-2 text-[14px] text-ink-soft">
-              Aucune source pour l&apos;instant — utilise « Trouver des sources »
-              ci-dessus.
-            </p>
-          ) : (
-            <ul className="mt-3 space-y-2">
-              {sourceList.map((s) => (
-                <li key={s.id} className="glass rounded-[20px] p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="text-[15px] font-medium leading-snug">{s.title}</p>
-                    {s.url && (
-                      <a
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Ouvrir ${s.title}`}
-                        className="pressable glass-chip flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-accent"
-                      >
-                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                  {s.snippet && (
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-ink-soft">
-                      {s.snippet}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
 
         {/* Aperçu du contenu */}
         {cards.length > 0 && (

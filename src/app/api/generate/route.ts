@@ -10,9 +10,11 @@ import {
   FLASHCARD_GENERATOR_SYSTEM,
   QCM_GENERATOR_SYSTEM,
   VALIDATOR_SYSTEM,
+  SUMMARY_GENERATOR_SYSTEM,
+  SUMMARY_VALIDATOR_SYSTEM,
   courseExcerpt,
 } from "@/lib/prompts";
-import type { Course } from "@/lib/types";
+import type { Course, SummarySection } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // Vercel : laisse le temps aux 2 appels IA
@@ -29,15 +31,21 @@ interface QcmDraft {
   explanation?: string;
 }
 
+interface SummaryDraft {
+  intro: string;
+  sections: { heading: string; content: string; key_points?: string[] }[];
+  must_remember?: string[];
+}
+
 export async function POST(request: Request) {
   try {
     const { courseId, type, count } = (await request.json()) as {
       courseId?: string;
-      type?: "flashcards" | "qcm";
+      type?: "flashcards" | "qcm" | "summary";
       count?: number;
     };
 
-    if (!courseId || (type !== "flashcards" && type !== "qcm")) {
+    if (!courseId || (type !== "flashcards" && type !== "qcm" && type !== "summary")) {
       return NextResponse.json(
         { error: "Paramètres invalides (courseId, type)." },
         { status: 400 }
@@ -66,10 +74,92 @@ export async function POST(request: Request) {
     const excerpt = courseExcerpt(c.content ?? "");
     if (excerpt.length < 200) {
       return NextResponse.json(
-        { error: "Le texte du cours est trop court pour générer des cartes." },
+        { error: "Le texte du cours est trop court pour générer du contenu." },
         { status: 422 }
       );
     }
+
+    // ============================================================
+    // FICHE DE SYNTHÈSE PARETO (une par cours, régénérée = remplacée)
+    // ============================================================
+    if (type === "summary") {
+      const generated = await chatWithFallback(generatorModels(), {
+        messages: [
+          { role: "system", content: SUMMARY_GENERATOR_SYSTEM },
+          {
+            role: "user",
+            content: `Voici un extrait de cours de médecine. Rédige la fiche de synthèse.\n\n---\n${excerpt}`,
+          },
+        ],
+        temperature: 0.4,
+        maxTokens: 8000,
+        reasoningEffort: "low",
+      });
+
+      let fiche = extractJson<SummaryDraft>(generated.content);
+
+      // Validation croisée par un second modèle
+      let validatedBy: string | null = null;
+      try {
+        const validation = await chatWithFallback(
+          validatorModels(generated.model),
+          {
+            messages: [
+              { role: "system", content: SUMMARY_VALIDATOR_SYSTEM },
+              {
+                role: "user",
+                content: `TEXTE SOURCE :\n${excerpt.slice(0, 20000)}\n\nFICHE À VÉRIFIER :\n${JSON.stringify(fiche)}`,
+              },
+            ],
+            temperature: 0.1,
+            maxTokens: 8000,
+            reasoningEffort: "low",
+          }
+        );
+        const checked = extractJson<SummaryDraft>(validation.content);
+        if (checked && checked.intro && Array.isArray(checked.sections) && checked.sections.length > 0) {
+          fiche = checked;
+          validatedBy = validation.model;
+        }
+      } catch {
+        // Le validateur a échoué : on garde la fiche initiale.
+      }
+
+      if (!fiche.intro || !Array.isArray(fiche.sections) || fiche.sections.length === 0) {
+        throw new Error("Le modèle n'a renvoyé aucune fiche exploitable.");
+      }
+
+      const sections: SummarySection[] = fiche.sections
+        .filter((s) => s.heading && s.content)
+        .map((s) => ({
+          heading: String(s.heading),
+          content: String(s.content),
+          key_points: Array.isArray(s.key_points) ? s.key_points.map(String).filter(Boolean) : [],
+        }));
+      const mustRemember = Array.isArray(fiche.must_remember)
+        ? fiche.must_remember.map(String).filter(Boolean)
+        : [];
+
+      // Une seule fiche par cours : on remplace l'existante.
+      await supabase.from("summaries").delete().eq("course_id", courseId);
+      const { error } = await supabase.from("summaries").insert({
+        course_id: courseId,
+        intro: String(fiche.intro),
+        sections,
+        must_remember: mustRemember,
+      });
+      if (error) throw new Error(`Enregistrement impossible : ${error.message}`);
+
+      return NextResponse.json({
+        count: sections.length,
+        generator: generated.model,
+        validator: validatedBy ?? "aucun (validation indisponible)",
+      });
+    }
+
+    // ============================================================
+    // FLASHCARDS / QCM
+    // ============================================================
 
     // --- Étape 1 : génération (avec fallback entre modèles gratuits) ---
     const generatorSystem =

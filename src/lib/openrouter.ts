@@ -16,8 +16,6 @@ const DEFAULT_VALIDATORS = [
   "nvidia/nemotron-3-ultra-550b-a55b:free",
 ];
 
-const DEFAULT_SEARCH_MODEL = "google/gemma-4-31b-it:free";
-
 function modelList(envVar: string | undefined, defaults: string[]): string[] {
   if (!envVar) return defaults;
   const list = envVar.split(",").map((m) => m.trim()).filter(Boolean);
@@ -33,10 +31,6 @@ export function validatorModels(exclude?: string): string[] {
   return exclude ? list.filter((m) => m !== exclude) : list;
 }
 
-export function searchModel(): string {
-  return process.env.OPENROUTER_SEARCH_MODEL || DEFAULT_SEARCH_MODEL;
-}
-
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
   content: string;
@@ -47,7 +41,6 @@ interface ChatOptions {
   messages: ChatMessage[];
   temperature?: number;
   maxTokens?: number;
-  webSearch?: boolean; // active le plugin web search d'OpenRouter
   reasoningEffort?: "low" | "none"; // bride la réflexion des reasoning models
 }
 
@@ -75,10 +68,6 @@ async function chatOnce(options: ChatOptions): Promise<string> {
     temperature: options.temperature ?? 0.4,
     max_tokens: options.maxTokens ?? 4096,
   };
-
-  if (options.webSearch) {
-    body.plugins = [{ id: "web", max_results: 5 }];
-  }
 
   // Bride la chaîne de raisonnement : la génération doit rester ancrée
   // dans le texte source, rapide et factuelle — pas de réflexion étendue.

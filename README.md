@@ -1,6 +1,6 @@
 # MedCards
 
-Transforme tes cours de médecine (PDF) en **flashcards** et **QCM** générés par IA, avec **validation croisée multi-modèles** et recherche de **sources web** pour approfondir.
+Transforme tes cours de médecine (PDF) en **fiches de synthèse Pareto**, **flashcards** et **QCM** générés par IA, avec **validation croisée multi-modèles**.
 
 - **Stack** : Next.js 16 (App Router) + TypeScript + Tailwind CSS 4
 - **Backend** : Supabase (auth e-mail, Postgres, Storage pour les PDF)
@@ -15,9 +15,8 @@ Transforme tes cours de médecine (PDF) en **flashcards** et **QCM** générés 
   menu « Déplacer vers » au tactile
 - **Barre de recherche** sur le titre, l'année, l'origine
 - Upload de PDF (cours perso, annales) avec extraction du texte dans le navigateur (pdf.js — rien ne transite en clair par le serveur)
-- Génération de flashcards et QCM depuis le texte du cours
-- **Validation croisée** : un 2ᵉ modèle relit et corrige chaque carte (badge « Validée par 2 IA »)
-- Recherche de sources fiables (HAS, OMS, manuels…) via le plugin web search d'OpenRouter
+- Génération de **fiches de synthèse Pareto** (les 20 % du cours qui couvrent 80 % de l'essentiel), flashcards et QCM depuis le texte du cours
+- **Validation croisée** : un 2ᵉ modèle relit et corrige chaque carte et chaque fiche (badge « Validée par 2 IA »)
 - Mode révision : cartes à retourner (flip), QCM corrigés avec explications et score
 - Fallback automatique entre plusieurs modèles gratuits si l'un est indisponible
 
@@ -53,11 +52,6 @@ npm run dev
    `OPENROUTER_GENERATOR_MODELS` et `OPENROUTER_VALIDATOR_MODELS`
    (listes séparées par des virgules, essayées dans l'ordre).
 
-> La recherche de sources utilise le plugin `web` d'OpenRouter
-> (facturé quelques centimes par recherche sur les comptes payants,
-> gratuit ou indisponible selon les modèles `:free` — le reste de l'app
-> fonctionne sans).
-
 ## Déploiement Vercel
 
 1. Pousse ce dossier sur GitHub (`git init` déjà fait)
@@ -78,13 +72,12 @@ src/
     login/                # connexion + création de compte
     dashboard/            # liste des cours
     courses/new/          # upload PDF + extraction (pdf.js)
-    courses/[id]/         # détail : génération IA, sources, aperçu
+    courses/[id]/         # détail : fiche de synthèse, génération IA, aperçu
     study/[courseId]/     # révision : flashcards flip + QCM
-    api/generate/         # génération + validation croisée multi-IA
-    api/sources/          # recherche de sources web
+    api/generate/         # fiches / flashcards / QCM + validation croisée
   lib/
     openrouter.ts         # client OpenRouter avec fallback multi-modèles
-    prompts.ts            # prompts génération / validation / sources
+    prompts.ts            # prompts génération / validation / fiches
     supabase/             # clients browser + server
   components/             # UI (cartes verre, session de révision…)
 proxy.ts                  # refresh de session + protection des routes
