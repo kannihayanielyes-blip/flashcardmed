@@ -1,0 +1,149 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Globe, Layers, ListChecks, Loader2, Sparkles } from "lucide-react";
+import { hasDemoCookieClient } from "@/lib/demo-constants";
+
+type Action = "flashcards" | "qcm" | "sources";
+
+export function GeneratePanel({
+  courseId,
+  hasContent,
+}: {
+  courseId: string;
+  hasContent: boolean;
+}) {
+  const router = useRouter();
+  const [running, setRunning] = useState<Action | null>(null);
+  const [message, setMessage] = useState<{ kind: "error" | "info"; text: string } | null>(null);
+
+  async function run(action: Action) {
+    if (hasDemoCookieClient()) {
+      setMessage({
+        kind: "info",
+        text: "Mode démo : la génération IA est désactivée. Configure Supabase et OpenRouter (voir README) pour l'activer.",
+      });
+      return;
+    }
+    setRunning(action);
+    setMessage(null);
+    try {
+      const res = await fetch(
+        action === "sources" ? "/api/sources" : "/api/generate",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(
+            action === "sources"
+              ? { courseId }
+              : { courseId, type: action, count: action === "qcm" ? 8 : 12 }
+          ),
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "La génération a échoué");
+
+      if (action === "sources") {
+        setMessage({
+          kind: "info",
+          text: `${data.count} source${data.count > 1 ? "s" : ""} trouvée${data.count > 1 ? "s" : ""} (via ${data.generator}).`,
+        });
+      } else {
+        setMessage({
+          kind: "info",
+          text: `${data.count} ${action === "qcm" ? "QCM" : "flashcards"} généré${data.count > 1 ? "s" : ""} par ${data.generator}, vérifié${data.count > 1 ? "s" : ""} par ${data.validator}.`,
+        });
+      }
+      router.refresh();
+    } catch (err) {
+      setMessage({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Une erreur est survenue",
+      });
+    } finally {
+      setRunning(null);
+    }
+  }
+
+  if (!hasContent) {
+    return (
+      <section className="glass rise rounded-[24px] p-5">
+        <p className="text-[14px] text-ink-soft">
+          Ce cours ne contient pas assez de texte exploitable pour générer des
+          cartes (PDF scanné ?).
+        </p>
+      </section>
+    );
+  }
+
+  const buttons: { action: Action; label: string; sub: string; icon: React.ReactNode }[] = [
+    {
+      action: "flashcards",
+      label: "Générer des flashcards",
+      sub: "12 cartes, vérifiées par 2 IA",
+      icon: <Layers className="h-5 w-5 text-accent" aria-hidden="true" />,
+    },
+    {
+      action: "qcm",
+      label: "Générer des QCM",
+      sub: "8 questions type concours",
+      icon: <ListChecks className="h-5 w-5 text-accent" aria-hidden="true" />,
+    },
+    {
+      action: "sources",
+      label: "Trouver des sources",
+      sub: "Références web fiables",
+      icon: <Globe className="h-5 w-5 text-accent" aria-hidden="true" />,
+    },
+  ];
+
+  return (
+    <section className="glass-strong rise rounded-[24px] p-5">
+      <div className="flex items-center gap-2">
+        <Sparkles className="h-5 w-5 text-accent" aria-hidden="true" />
+        <h2 className="text-[17px] font-semibold tracking-tight">
+          Génération IA
+        </h2>
+      </div>
+      <p className="mt-1 text-[13px] text-ink-soft">
+        Un premier modèle génère, un second vérifie chaque carte contre le cours.
+      </p>
+
+      <div className="mt-4 space-y-2">
+        {buttons.map((b) => (
+          <button
+            key={b.action}
+            type="button"
+            onClick={() => run(b.action)}
+            disabled={running !== null}
+            className="glass lift flex w-full items-center gap-3 rounded-[18px] px-4 py-3.5 text-left disabled:opacity-60"
+          >
+            {running === b.action ? (
+              <Loader2 className="h-5 w-5 animate-spin text-accent" aria-hidden="true" />
+            ) : (
+              b.icon
+            )}
+            <span className="flex-1">
+              <span className="block text-[15px] font-semibold">{b.label}</span>
+              <span className="block text-[12px] text-ink-soft">{b.sub}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {message && (
+        <p
+          role={message.kind === "error" ? "alert" : "status"}
+          className={`mt-4 rounded-2xl px-4 py-3 text-[14px] ${
+            message.kind === "error"
+              ? "bg-red-50 text-red-700"
+              : "bg-green-50 text-green-700"
+          }`}
+        >
+          {message.text}
+        </p>
+      )}
+    </section>
+  );
+}

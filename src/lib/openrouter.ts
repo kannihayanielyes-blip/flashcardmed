@@ -1,0 +1,173 @@
+// Couche OpenRouter — appels multi-modèles avec fallback automatique.
+// Les modèles gratuits changent régulièrement : tout est surchargeable
+// via les variables d'environnement OPENROUTER_* (voir .env.local.example).
+
+const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+
+const DEFAULT_GENERATORS = [
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "google/gemma-4-31b-it:free",
+  "nvidia/nemotron-3.5-lightning:free",
+];
+
+const DEFAULT_VALIDATORS = [
+  "google/gemma-4-31b-it:free",
+  "nvidia/nemotron-3.5-lightning:free",
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+];
+
+const DEFAULT_SEARCH_MODEL = "google/gemma-4-31b-it:free";
+
+function modelList(envVar: string | undefined, defaults: string[]): string[] {
+  if (!envVar) return defaults;
+  const list = envVar.split(",").map((m) => m.trim()).filter(Boolean);
+  return list.length > 0 ? list : defaults;
+}
+
+export function generatorModels(): string[] {
+  return modelList(process.env.OPENROUTER_GENERATOR_MODELS, DEFAULT_GENERATORS);
+}
+
+export function validatorModels(exclude?: string): string[] {
+  const list = modelList(process.env.OPENROUTER_VALIDATOR_MODELS, DEFAULT_VALIDATORS);
+  return exclude ? list.filter((m) => m !== exclude) : list;
+}
+
+export function searchModel(): string {
+  return process.env.OPENROUTER_SEARCH_MODEL || DEFAULT_SEARCH_MODEL;
+}
+
+export interface ChatMessage {
+  role: "system" | "user" | "assistant";
+  content: string;
+}
+
+interface ChatOptions {
+  model: string;
+  messages: ChatMessage[];
+  temperature?: number;
+  maxTokens?: number;
+  webSearch?: boolean; // active le plugin web search d'OpenRouter
+  reasoningEffort?: "low" | "none"; // bride la réflexion des reasoning models
+}
+
+export class OpenRouterError extends Error {
+  constructor(
+    message: string,
+    public status?: number,
+    public model?: string
+  ) {
+    super(message);
+  }
+}
+
+async function chatOnce(options: ChatOptions): Promise<string> {
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey || apiKey.startsWith("sk-or-v1-xxxx")) {
+    throw new OpenRouterError(
+      "Clé OpenRouter manquante. Ajoutez OPENROUTER_API_KEY dans les variables d'environnement."
+    );
+  }
+
+  const body: Record<string, unknown> = {
+    model: options.model,
+    messages: options.messages,
+    temperature: options.temperature ?? 0.4,
+    max_tokens: options.maxTokens ?? 4096,
+  };
+
+  if (options.webSearch) {
+    body.plugins = [{ id: "web", max_results: 5 }];
+  }
+
+  // Bride la chaîne de raisonnement : la génération doit rester ancrée
+  // dans le texte source, rapide et factuelle — pas de réflexion étendue.
+  if (options.reasoningEffort === "none") {
+    body.reasoning = { enabled: false };
+  } else if (options.reasoningEffort === "low") {
+    body.reasoning = { effort: "low" };
+  }
+
+  const res = await fetch(OPENROUTER_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      "HTTP-Referer": "https://medcards.app",
+      "X-Title": "MedCards",
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new OpenRouterError(
+      `OpenRouter ${res.status}: ${text.slice(0, 200)}`,
+      res.status,
+      options.model
+    );
+  }
+
+  const data = await res.json();
+  const content: string | undefined = data?.choices?.[0]?.message?.content;
+  if (!content) {
+    throw new OpenRouterError("Réponse vide du modèle", undefined, options.model);
+  }
+  return content;
+}
+
+/**
+ * Essaie chaque modèle de la liste dans l'ordre jusqu'au premier succès.
+ * Renvoie le contenu et le modèle qui a répondu.
+ */
+export async function chatWithFallback(
+  models: string[],
+  options: Omit<ChatOptions, "model">
+): Promise<{ content: string; model: string }> {
+  const errors: string[] = [];
+  for (const model of models) {
+    try {
+      const content = await chatOnce({ ...options, model });
+      return { content, model };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      errors.push(`${model}: ${msg}`);
+      // Clé absente : inutile d'essayer les autres modèles.
+      if (err instanceof OpenRouterError && !err.status) throw err;
+    }
+  }
+  throw new OpenRouterError(
+    `Tous les modèles ont échoué — ${errors.join(" | ")}`
+  );
+}
+
+/**
+ * Extrait un tableau/objet JSON d'une réponse de modèle
+ * (gère les blocs ```json et le texte parasite autour).
+ */
+export function extractJson<T>(raw: string): T {
+  const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/);
+  const candidate = fenced ? fenced[1] : raw;
+
+  const firstArray = candidate.indexOf("[");
+  const firstObject = candidate.indexOf("{");
+  let start = -1;
+  let closer = "";
+  if (firstArray === -1 && firstObject === -1) {
+    throw new Error("Aucun JSON trouvé dans la réponse du modèle");
+  } else if (firstArray === -1) {
+    start = firstObject;
+    closer = "}";
+  } else if (firstObject === -1) {
+    start = firstArray;
+    closer = "]";
+  } else {
+    start = Math.min(firstArray, firstObject);
+    closer = firstArray < firstObject ? "]" : "}";
+  }
+
+  const end = candidate.lastIndexOf(closer);
+  if (end <= start) throw new Error("JSON incomplet dans la réponse du modèle");
+
+  return JSON.parse(candidate.slice(start, end + 1)) as T;
+}
