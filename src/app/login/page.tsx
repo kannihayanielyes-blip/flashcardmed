@@ -3,14 +3,16 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { signUpWithInvite } from "./actions";
 import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_COOKIE } from "@/lib/demo-constants";
-import { GraduationCap, Loader2 } from "lucide-react";
+import { GraduationCap, KeyRound, Loader2 } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [inviteCode, setInviteCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ kind: "error" | "info"; text: string } | null>(null);
 
@@ -27,22 +29,20 @@ export default function LoginPage() {
       return;
     }
 
-    const supabase = createClient();
-
     try {
       if (mode === "signin") {
+        const supabase = createClient();
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         router.replace("/dashboard");
         router.refresh();
       } else {
-        const { error } = await supabase.auth.signUp({ email, password });
-        if (error) throw error;
-        setMessage({
-          kind: "info",
-          text: "Compte créé ! Si la confirmation par e-mail est activée, vérifie ta boîte mail. Sinon, connecte-toi.",
-        });
-        setMode("signin");
+        // Inscription : le code d'invitation est vérifié côté serveur.
+        const result = await signUpWithInvite(email, password, inviteCode);
+        if (result.error) throw new Error(result.error);
+        // Session déjà active : direction l'espace perso.
+        router.replace("/dashboard");
+        router.refresh();
       }
     } catch (err) {
       setMessage({
@@ -63,7 +63,7 @@ export default function LoginPage() {
           </div>
           <h1 className="text-3xl font-semibold tracking-tight">MedCards</h1>
           <p className="mt-2 text-[15px] text-ink-soft">
-            Tes cours de médecine, transformés en flashcards et QCM.
+            Tes cours de médecine, transformés en fiches, flashcards et QCM.
           </p>
         </div>
 
@@ -100,6 +100,37 @@ export default function LoginPage() {
             placeholder="6 caractères minimum"
           />
 
+          {mode === "signup" && (
+            <div className="rise">
+              <label
+                className="mt-4 block text-[13px] font-medium text-ink-soft"
+                htmlFor="invite-code"
+              >
+                Code d&apos;invitation
+              </label>
+              <div className="relative mt-1.5">
+                <KeyRound
+                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft"
+                  aria-hidden="true"
+                />
+                <input
+                  id="invite-code"
+                  type="text"
+                  required
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={inviteCode}
+                  onChange={(e) => setInviteCode(e.target.value)}
+                  className="w-full rounded-2xl border border-black/10 bg-white/70 py-3 pl-11 pr-4 text-[16px] tracking-[0.3em] outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15"
+                  placeholder="••••"
+                />
+              </div>
+              <p className="mt-1.5 text-[12px] text-ink-soft">
+                L&apos;inscription est réservée : demande le code à un membre.
+              </p>
+            </div>
+          )}
+
           {message && (
             <p
               role={message.kind === "error" ? "alert" : "status"}
@@ -119,7 +150,7 @@ export default function LoginPage() {
             className="pressable mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3.5 text-[16px] font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent-deep disabled:opacity-60"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            {mode === "signin" ? "Se connecter" : "Créer un compte"}
+            {mode === "signin" ? "Se connecter" : "Créer mon espace"}
           </button>
 
           <button
