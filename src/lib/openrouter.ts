@@ -5,17 +5,17 @@
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 
 const DEFAULT_GENERATORS = [
-  // Rapidité d'abord : sur le tier gratuit, les gros modèles sont saturés
-  // et dépassent la limite de 60 s des fonctions Vercel Hobby.
-  "nvidia/nemotron-3.5-lightning:free",
-  "google/gemma-4-31b-it:free",
+  // Testés en conditions réelles (nov. 2026) : l'Ultra répond vite et bien.
+  // Gemma est souvent rate-limited (429) sur le tier gratuit → en dernier.
   "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "nvidia/nemotron-3.5-super-vl:free",
+  "google/gemma-4-31b-it:free",
 ];
 
 const DEFAULT_VALIDATORS = [
   "google/gemma-4-31b-it:free",
-  "nvidia/nemotron-3.5-lightning:free",
   "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "nvidia/nemotron-3.5-super-vl:free",
 ];
 
 function modelList(envVar: string | undefined, defaults: string[]): string[] {
