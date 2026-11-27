@@ -17,7 +17,7 @@ import {
 import type { Course, SummarySection } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60; // Vercel : laisse le temps aux 2 appels IA
+export const maxDuration = 60; // Vercel Hobby : une fonction vit max 60 s
 
 interface FlashcardDraft {
   question: string;
@@ -37,13 +37,25 @@ interface SummaryDraft {
   must_remember?: string[];
 }
 
+type GenerateType = "flashcards" | "qcm" | "summary";
+type Step = "generate" | "validate";
+
+// Vercel Hobby tue toute fonction à 60 s : la génération et la validation
+// croisée sont donc deux appels séparés, orchestrés par le client.
+
 export async function POST(request: Request) {
   try {
-    const { courseId, type, count } = (await request.json()) as {
+    const body = (await request.json()) as {
       courseId?: string;
-      type?: "flashcards" | "qcm" | "summary";
+      type?: GenerateType;
       count?: number;
+      step?: Step;
+      items?: unknown; // fourni par le client à l'étape "validate"
+      generator?: string; // modèle ayant généré (pour l'exclure des validateurs)
     };
+
+    const { courseId, type } = body;
+    const step: Step = body.step === "validate" ? "validate" : "generate";
 
     if (!courseId || (type !== "flashcards" && type !== "qcm" && type !== "summary")) {
       return NextResponse.json(
@@ -52,7 +64,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const wanted = Math.min(Math.max(count ?? 10, 1), 25);
+    const wanted = Math.min(Math.max(body.count ?? 10, 1), 25);
     const supabase = await createClient();
     const {
       data: { user },
@@ -71,7 +83,7 @@ export async function POST(request: Request) {
     }
 
     const c = course as Course;
-    const excerpt = courseExcerpt(c.content ?? "");
+    const excerpt = courseExcerpt(c.content ?? "", step === "generate" ? 30000 : 15000);
     if (excerpt.length < 200) {
       return NextResponse.json(
         { error: "Le texte du cours est trop court pour générer du contenu." },
@@ -80,39 +92,82 @@ export async function POST(request: Request) {
     }
 
     // ============================================================
-    // FICHE DE SYNTHÈSE PARETO (une par cours, régénérée = remplacée)
+    // ÉTAPE 1 : génération (renvoie les éléments bruts, sans sauvegarde)
     // ============================================================
-    if (type === "summary") {
+    if (step === "generate") {
+      if (type === "summary") {
+        const generated = await chatWithFallback(generatorModels(), {
+          messages: [
+            { role: "system", content: SUMMARY_GENERATOR_SYSTEM },
+            {
+              role: "user",
+              content: `Voici un extrait de cours de médecine. Rédige la fiche de synthèse.\n\n---\n${excerpt}`,
+            },
+          ],
+          temperature: 0.4,
+          maxTokens: 6000,
+          reasoningEffort: "low",
+        });
+        const fiche = extractJson<SummaryDraft>(generated.content);
+        if (!fiche.intro || !Array.isArray(fiche.sections) || fiche.sections.length === 0) {
+          throw new Error("Le modèle n'a renvoyé aucune fiche exploitable.");
+        }
+        return NextResponse.json({ items: fiche, generator: generated.model });
+      }
+
+      const generatorSystem =
+        type === "flashcards" ? FLASHCARD_GENERATOR_SYSTEM : QCM_GENERATOR_SYSTEM;
+
       const generated = await chatWithFallback(generatorModels(), {
         messages: [
-          { role: "system", content: SUMMARY_GENERATOR_SYSTEM },
+          { role: "system", content: generatorSystem },
           {
             role: "user",
-            content: `Voici un extrait de cours de médecine. Rédige la fiche de synthèse.\n\n---\n${excerpt}`,
+            content: `Voici un extrait de cours de médecine. Génère ${wanted} ${
+              type === "flashcards" ? "flashcards" : "QCM"
+            }.\n\n---\n${excerpt}`,
           },
         ],
         temperature: 0.4,
-        maxTokens: 8000,
+        maxTokens: 6000,
         reasoningEffort: "low",
       });
 
-      let fiche = extractJson<SummaryDraft>(generated.content);
+      let items = extractJson<FlashcardDraft[] | QcmDraft[]>(generated.content);
+      if (!Array.isArray(items) || items.length === 0) {
+        throw new Error("Le modèle n'a renvoyé aucune carte exploitable.");
+      }
+      items = items.slice(0, wanted);
+      return NextResponse.json({ items, generator: generated.model });
+    }
 
-      // Validation croisée par un second modèle
+    // ============================================================
+    // ÉTAPE 2 : validation croisée + enregistrement
+    // ============================================================
+    if (body.items === undefined || body.items === null) {
+      return NextResponse.json(
+        { error: "Aucun élément à valider (items manquant)." },
+        { status: 400 }
+      );
+    }
+
+    if (type === "summary") {
+      let fiche = body.items as SummaryDraft;
       let validatedBy: string | null = null;
+
       try {
         const validation = await chatWithFallback(
-          validatorModels(generated.model),
+          validatorModels(body.generator),
           {
             messages: [
               { role: "system", content: SUMMARY_VALIDATOR_SYSTEM },
               {
                 role: "user",
-                content: `TEXTE SOURCE :\n${excerpt.slice(0, 20000)}\n\nFICHE À VÉRIFIER :\n${JSON.stringify(fiche)}`,
+                content: `TEXTE SOURCE :\n${excerpt}\n\nFICHE À VÉRIFIER :\n${JSON.stringify(fiche)}`,
               },
             ],
             temperature: 0.1,
-            maxTokens: 8000,
+            maxTokens: 6000,
             reasoningEffort: "low",
           }
         );
@@ -126,7 +181,7 @@ export async function POST(request: Request) {
       }
 
       if (!fiche.intro || !Array.isArray(fiche.sections) || fiche.sections.length === 0) {
-        throw new Error("Le modèle n'a renvoyé aucune fiche exploitable.");
+        throw new Error("La fiche reçue n'est pas exploitable.");
       }
 
       const sections: SummarySection[] = fiche.sections
@@ -152,51 +207,30 @@ export async function POST(request: Request) {
 
       return NextResponse.json({
         count: sections.length,
-        generator: generated.model,
         validator: validatedBy ?? "aucun (validation indisponible)",
       });
     }
 
-    // ============================================================
-    // FLASHCARDS / QCM
-    // ============================================================
-
-    // --- Étape 1 : génération (avec fallback entre modèles gratuits) ---
-    const generatorSystem =
-      type === "flashcards" ? FLASHCARD_GENERATOR_SYSTEM : QCM_GENERATOR_SYSTEM;
-
-    const generated = await chatWithFallback(generatorModels(), {
-      messages: [
-        { role: "system", content: generatorSystem },
-        {
-          role: "user",
-          content: `Voici un extrait de cours de médecine. Génère ${wanted} ${
-            type === "flashcards" ? "flashcards" : "QCM"
-          }.\n\n---\n${excerpt}`,
-        },
-      ],
-      temperature: 0.4,
-      maxTokens: 6000,
-      reasoningEffort: "low",
-    });
-
-    let items = extractJson<FlashcardDraft[] | QcmDraft[]>(generated.content);
+    // Flashcards / QCM
+    let items = body.items as FlashcardDraft[] | QcmDraft[];
     if (!Array.isArray(items) || items.length === 0) {
-      throw new Error("Le modèle n'a renvoyé aucune carte exploitable.");
+      return NextResponse.json(
+        { error: "Aucun élément à valider (items vide)." },
+        { status: 400 }
+      );
     }
-    items = items.slice(0, wanted);
+    items = items.slice(0, 25);
 
-    // --- Étape 2 : validation croisée par un second modèle ---
     let validatedBy: string | null = null;
     try {
       const validation = await chatWithFallback(
-        validatorModels(generated.model),
+        validatorModels(body.generator),
         {
           messages: [
             { role: "system", content: VALIDATOR_SYSTEM },
             {
               role: "user",
-              content: `TEXTE SOURCE :\n${excerpt.slice(0, 20000)}\n\nÉLÉMENTS À VÉRIFIER :\n${JSON.stringify(items)}`,
+              content: `TEXTE SOURCE :\n${excerpt}\n\nÉLÉMENTS À VÉRIFIER :\n${JSON.stringify(items)}`,
             },
           ],
           temperature: 0.1,
@@ -213,7 +247,6 @@ export async function POST(request: Request) {
       // Le validateur a échoué : on garde la génération initiale (cross_validated = false).
     }
 
-    // --- Étape 3 : enregistrement ---
     if (type === "flashcards") {
       const rows = (items as FlashcardDraft[])
         .filter((i) => i.question && i.answer)
@@ -228,7 +261,6 @@ export async function POST(request: Request) {
 
       return NextResponse.json({
         count: rows.length,
-        generator: generated.model,
         validator: validatedBy ?? "aucun (validation indisponible)",
       });
     }
@@ -259,7 +291,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       count: rows.length,
-      generator: generated.model,
       validator: validatedBy ?? "aucun (validation indisponible)",
     });
   } catch (err) {

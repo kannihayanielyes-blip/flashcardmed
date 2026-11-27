@@ -42,6 +42,7 @@ interface ChatOptions {
   temperature?: number;
   maxTokens?: number;
   reasoningEffort?: "low" | "none"; // bride la réflexion des reasoning models
+  timeoutMs?: number; // abandonne si le modèle rame (défaut 45 s)
 }
 
 export class OpenRouterError extends Error {
@@ -77,16 +78,37 @@ async function chatOnce(options: ChatOptions): Promise<string> {
     body.reasoning = { effort: "low" };
   }
 
-  const res = await fetch(OPENROUTER_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      "HTTP-Referer": "https://medcards.app",
-      "X-Title": "MedCards",
-    },
-    body: JSON.stringify(body),
-  });
+  // Timeout par tentative : sur Vercel Hobby, une fonction vit max 60 s —
+  // si un modèle gratuit rame, on abandonne vite pour laisser la place au fallback.
+  const timeoutMs = options.timeoutMs ?? 45000;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  let res: Response;
+  try {
+    res = await fetch(OPENROUTER_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://medcards.app",
+        "X-Title": "MedCards",
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if (controller.signal.aborted) {
+      throw new OpenRouterError(
+        `Modèle trop lent (>${Math.round(timeoutMs / 1000)} s)`,
+        undefined,
+        options.model
+      );
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");

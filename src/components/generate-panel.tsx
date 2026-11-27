@@ -7,6 +7,14 @@ import { hasDemoCookieClient } from "@/lib/demo-constants";
 
 type Action = "flashcards" | "qcm" | "summary";
 
+// "nvidia/nemotron-3-ultra-550b-a55b:free" → "nemotron-3-ultra-550b-a55b"
+function shortModel(id: string | undefined): string {
+  if (!id) return "?";
+  const bare = id.replace(/:free$/, "");
+  const slash = bare.indexOf("/");
+  return slash >= 0 ? bare.slice(slash + 1) : bare;
+}
+
 export function GeneratePanel({
   courseId,
   hasContent,
@@ -31,27 +39,49 @@ export function GeneratePanel({
     setRunning(action);
     setMessage(null);
     try {
-      const res = await fetch("/api/generate", {
+      // Étape 1 : génération (appel séparé pour rester sous la limite de 60 s)
+      const res1 = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           courseId,
           type: action,
           count: action === "qcm" ? 8 : 12,
+          step: "generate",
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "La génération a échoué");
+      const gen = await res1.json();
+      if (!res1.ok) throw new Error(gen.error ?? "La génération a échoué");
+
+      setMessage({
+        kind: "info",
+        text: `Contenu généré par ${shortModel(gen.generator)} — vérification par une seconde IA…`,
+      });
+
+      // Étape 2 : validation croisée + enregistrement
+      const res2 = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          courseId,
+          type: action,
+          step: "validate",
+          items: gen.items,
+          generator: gen.generator,
+        }),
+      });
+      const done = await res2.json();
+      if (!res2.ok) throw new Error(done.error ?? "La validation a échoué");
 
       if (action === "summary") {
         setMessage({
           kind: "info",
-          text: `Fiche de synthèse générée (${data.count} sections) par ${data.generator}, vérifiée par ${data.validator}.`,
+          text: `Fiche de synthèse enregistrée (${done.count} sections), générée par ${shortModel(gen.generator)}, vérifiée par ${shortModel(done.validator)}.`,
         });
       } else {
         setMessage({
           kind: "info",
-          text: `${data.count} ${action === "qcm" ? "QCM" : "flashcards"} généré${data.count > 1 ? "s" : ""} par ${data.generator}, vérifié${data.count > 1 ? "s" : ""} par ${data.validator}.`,
+          text: `${done.count} ${action === "qcm" ? "QCM" : "flashcards"} généré${done.count > 1 ? "s" : ""} par ${shortModel(gen.generator)}, vérifié${done.count > 1 ? "s" : ""} par ${shortModel(done.validator)}.`,
         });
       }
       router.refresh();
