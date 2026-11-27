@@ -122,11 +122,58 @@ async function chatOnce(options: ChatOptions): Promise<string> {
   }
 
   const data = await res.json();
-  const content: string | undefined = data?.choices?.[0]?.message?.content;
-  if (!content) {
-    throw new OpenRouterError("Réponse vide du modèle", undefined, options.model);
+
+  // OpenRouter renvoie parfois une erreur métier dans un corps HTTP 200.
+  if (data?.error) {
+    throw new OpenRouterError(
+      `OpenRouter: ${data.error.message ?? "erreur inconnue"}`,
+      typeof data.error.code === "number" ? data.error.code : undefined,
+      options.model
+    );
+  }
+
+  // Certains modèles renvoient le contenu en segments [{type:"text", text:...}]
+  // au lieu d'une simple chaîne.
+  const rawContent = data?.choices?.[0]?.message?.content;
+  const content =
+    typeof rawContent === "string"
+      ? rawContent
+      : Array.isArray(rawContent)
+        ? rawContent
+            .map((p: unknown) =>
+              typeof p === "string"
+                ? p
+                : ((p as { text?: string })?.text ?? "")
+            )
+            .join("")
+        : undefined;
+
+  if (!content || !content.trim()) {
+    throw new OpenRouterError(
+      "Réponse vide du modèle",
+      undefined,
+      options.model
+    );
   }
   return content;
+}
+
+/** chatOnce + une seconde chance sans le bridage de raisonnement :
+ *  certains modèles gratuits renvoient une réponse vide quand on leur
+ *  passe le paramètre "reasoning". */
+async function chatOnceResilient(options: ChatOptions): Promise<string> {
+  try {
+    return await chatOnce(options);
+  } catch (err) {
+    if (
+      options.reasoningEffort &&
+      err instanceof OpenRouterError &&
+      err.message.includes("Réponse vide")
+    ) {
+      return await chatOnce({ ...options, reasoningEffort: undefined });
+    }
+    throw err;
+  }
 }
 
 /**
@@ -140,7 +187,7 @@ export async function chatWithFallback(
   const errors: string[] = [];
   for (const model of models) {
     try {
-      const content = await chatOnce({ ...options, model });
+      const content = await chatOnceResilient({ ...options, model });
       return { content, model };
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
