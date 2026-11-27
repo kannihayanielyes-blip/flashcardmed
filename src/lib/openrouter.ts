@@ -5,9 +5,11 @@
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 
 const DEFAULT_GENERATORS = [
-  "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "google/gemma-4-31b-it:free",
+  // Rapidité d'abord : sur le tier gratuit, les gros modèles sont saturés
+  // et dépassent la limite de 60 s des fonctions Vercel Hobby.
   "nvidia/nemotron-3.5-lightning:free",
+  "google/gemma-4-31b-it:free",
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
 ];
 
 const DEFAULT_VALIDATORS = [
@@ -79,8 +81,8 @@ async function chatOnce(options: ChatOptions): Promise<string> {
   }
 
   // Timeout par tentative : sur Vercel Hobby, une fonction vit max 60 s —
-  // si un modèle gratuit rame, on abandonne vite pour laisser la place au fallback.
-  const timeoutMs = options.timeoutMs ?? 45000;
+  // 28 s permet d'essayer 2 modèles dans une même requête si le premier rame.
+  const timeoutMs = options.timeoutMs ?? 28000;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 

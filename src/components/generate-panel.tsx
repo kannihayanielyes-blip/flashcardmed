@@ -15,6 +15,19 @@ function shortModel(id: string | undefined): string {
   return slash >= 0 ? bare.slice(slash + 1) : bare;
 }
 
+// Vercel renvoie une page HTML (pas du JSON) quand une fonction crashe ou
+// dépasse la limite de temps — on transforme ça en message compréhensible.
+async function parseApiResponse(res: Response) {
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(
+      `Le serveur n'a pas répondu correctement (${res.status}). Réessaie dans une minute — les modèles gratuits ont parfois des pics de saturation.`
+    );
+  }
+}
+
 export function GeneratePanel({
   courseId,
   hasContent,
@@ -50,7 +63,7 @@ export function GeneratePanel({
           step: "generate",
         }),
       });
-      const gen = await res1.json();
+      const gen = await parseApiResponse(res1);
       if (!res1.ok) throw new Error(gen.error ?? "La génération a échoué");
 
       setMessage({
@@ -70,7 +83,7 @@ export function GeneratePanel({
           generator: gen.generator,
         }),
       });
-      const done = await res2.json();
+      const done = await parseApiResponse(res2);
       if (!res2.ok) throw new Error(done.error ?? "La validation a échoué");
 
       if (action === "summary") {
