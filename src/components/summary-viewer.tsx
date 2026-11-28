@@ -158,16 +158,17 @@ export function SummaryViewer({
       {/* Panneau plein écran (glass) */}
       {state === "open" && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/20 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/35 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label="Fiche de synthèse"
           onClick={() => setState("minimized")}
         >
-          <article
-            className="glass-modal flex max-h-[88dvh] w-full max-w-2xl flex-col rounded-t-[28px] sm:rounded-[28px]"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="flex min-h-full items-end justify-center sm:items-center sm:p-6">
+            <article
+              className="glass-modal flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-t-[28px] sm:rounded-[28px]"
+              onClick={(e) => e.stopPropagation()}
+            >
             <header className="flex items-center gap-2 border-b border-black/8 px-5 py-3.5">
               <BookOpenCheck className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
               <h2 className="min-w-0 flex-1 truncate text-[16px] font-semibold tracking-tight">
@@ -253,7 +254,8 @@ export function SummaryViewer({
                 </div>
               )}
             </div>
-          </article>
+            </article>
+          </div>
         </div>
       )}
     </>
