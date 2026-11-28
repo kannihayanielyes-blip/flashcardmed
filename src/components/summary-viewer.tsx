@@ -165,7 +165,7 @@ export function SummaryViewer({
           onClick={() => setState("minimized")}
         >
           <article
-            className="glass-strong flex max-h-[88dvh] w-full max-w-2xl flex-col rounded-t-[28px] sm:rounded-[28px]"
+            className="glass-modal flex max-h-[88dvh] w-full max-w-2xl flex-col rounded-t-[28px] sm:rounded-[28px]"
             onClick={(e) => e.stopPropagation()}
           >
             <header className="flex items-center gap-2 border-b border-black/8 px-5 py-3.5">
