@@ -12,7 +12,8 @@ import {
   Shuffle,
   X,
 } from "lucide-react";
-import type { Course, Flashcard, Qcm } from "@/lib/types";
+import type { Course, Flashcard, Qcm, Summary } from "@/lib/types";
+import { SummaryViewer } from "@/components/summary-viewer";
 
 type Mode = "flashcards" | "qcm";
 
@@ -29,11 +30,13 @@ export function StudySession({
   course,
   flashcards,
   qcms,
+  summary,
   initialMode,
 }: {
   course: Pick<Course, "id" | "title">;
   flashcards: Flashcard[];
   qcms: Qcm[];
+  summary: Summary | null;
   initialMode: Mode;
 }) {
   const [mode, setMode] = useState<Mode>(initialMode);
@@ -359,6 +362,11 @@ export function StudySession({
           </div>
         ) : null}
       </main>
+
+      {/* Fiche de synthèse consultable pendant la révision */}
+      {summary && (
+        <SummaryViewer summary={summary} courseTitle={course.title} variant="floating" />
+      )}
     </div>
   );
 }

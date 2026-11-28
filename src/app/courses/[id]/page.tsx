@@ -3,7 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isDemoMode, demoCourses, demoFlashcardsByCourse, demoQcmsByCourse, demoSummariesByCourse } from "@/lib/demo";
 import { GeneratePanel } from "@/components/generate-panel";
-import { ArrowLeft, BookmarkCheck, Layers, ListChecks } from "lucide-react";
+import { SummaryViewer } from "@/components/summary-viewer";
+import { ArrowLeft, Layers, ListChecks } from "lucide-react";
 import type { Course, Flashcard, Qcm, Summary } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -105,60 +106,7 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
               l&apos;essentiel, avec les nuances importantes.
             </p>
           ) : (
-            <article className="glass mt-3 rounded-[24px] p-5">
-              <p className="text-[15px] leading-relaxed text-ink-soft">
-                {summary.intro}
-              </p>
-
-              <div className="mt-5 space-y-5">
-                {summary.sections.map((s, i) => (
-                  <section key={i}>
-                    <h3 className="flex items-center gap-2 text-[16px] font-semibold tracking-tight">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-[12px] font-bold text-accent-deep">
-                        {i + 1}
-                      </span>
-                      {s.heading}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
-                      {s.content}
-                    </p>
-                    {s.key_points.length > 0 && (
-                      <ul className="mt-2.5 space-y-1.5">
-                        {s.key_points.map((p, j) => (
-                          <li
-                            key={j}
-                            className="flex items-start gap-2 text-[14px] leading-snug"
-                          >
-                            <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                            {p}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </section>
-                ))}
-              </div>
-
-              {summary.must_remember.length > 0 && (
-                <div className="mt-6 rounded-[18px] bg-accent/8 p-4 ring-1 ring-accent/15">
-                  <h3 className="flex items-center gap-2 text-[15px] font-semibold text-accent-deep">
-                    <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
-                    À retenir absolument
-                  </h3>
-                  <ul className="mt-2.5 space-y-2">
-                    {summary.must_remember.map((m, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-2 text-[14px] font-medium leading-snug"
-                      >
-                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-deep" />
-                        {m}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </article>
+            <SummaryViewer summary={summary} courseTitle={c.title} variant="card" />
           )}
         </section>
 

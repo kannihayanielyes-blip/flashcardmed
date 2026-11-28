@@ -83,7 +83,7 @@ export async function POST(request: Request) {
     }
 
     const c = course as Course;
-    const excerpt = courseExcerpt(c.content ?? "", step === "generate" ? 20000 : 12000);
+    const excerpt = courseExcerpt(c.content ?? "", step === "generate" ? 25000 : 15000);
     if (excerpt.length < 200) {
       return NextResponse.json(
         { error: "Le texte du cours est trop court pour générer du contenu." },
@@ -129,7 +129,7 @@ export async function POST(request: Request) {
           },
         ],
         temperature: 0.4,
-        maxTokens: 4096,
+        maxTokens: 5000,
         reasoningEffort: "low",
       });
 
@@ -234,7 +234,7 @@ export async function POST(request: Request) {
             },
           ],
           temperature: 0.1,
-          maxTokens: 4096,
+          maxTokens: 5000,
           reasoningEffort: "low",
         }
       );
