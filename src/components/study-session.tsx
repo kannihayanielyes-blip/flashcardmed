@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpenCheck,
   Check,
   Layers,
   ListChecks,
@@ -13,7 +14,6 @@ import {
   X,
 } from "lucide-react";
 import type { Course, Flashcard, Qcm, Summary } from "@/lib/types";
-import { SummaryViewer } from "@/components/summary-viewer";
 
 type Mode = "flashcards" | "qcm";
 
@@ -363,9 +363,19 @@ export function StudySession({
         ) : null}
       </main>
 
-      {/* Fiche de synthèse consultable pendant la révision */}
+      {/* Fiche de synthèse consultable pendant la révision (nouvel onglet :
+          la session de révision reste ouverte en arrière-plan) */}
       {summary && (
-        <SummaryViewer summary={summary} courseTitle={course.title} variant="floating" />
+        <Link
+          href={`/courses/${course.id}/fiche`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ouvrir la fiche de synthèse dans un nouvel onglet"
+          className="pressable glass-strong fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-full px-4 py-3 text-[14px] font-semibold shadow-xl shadow-black/10"
+        >
+          <BookOpenCheck className="h-4 w-4 text-accent" aria-hidden="true" />
+          Fiche
+        </Link>
       )}
     </div>
   );

@@ -3,8 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isDemoMode, demoCourses, demoFlashcardsByCourse, demoQcmsByCourse, demoSummariesByCourse } from "@/lib/demo";
 import { GeneratePanel } from "@/components/generate-panel";
-import { SummaryViewer } from "@/components/summary-viewer";
-import { ArrowLeft, Layers, ListChecks } from "lucide-react";
+import { ExportPdfButton } from "@/components/export-pdf-button";
+import { ArrowLeft, BookOpenCheck, Layers, ListChecks } from "lucide-react";
 import type { Course, Flashcard, Qcm, Summary } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -106,7 +106,21 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
               l&apos;essentiel, avec les nuances importantes.
             </p>
           ) : (
-            <SummaryViewer summary={summary} courseTitle={c.title} variant="card" />
+            <div className="glass mt-3 rounded-[24px] p-5">
+              <p className="line-clamp-2 text-[14px] leading-relaxed text-ink-soft">
+                {summary.intro}
+              </p>
+              <div className="mt-4 flex gap-2">
+                <Link
+                  href={`/courses/${c.id}/fiche`}
+                  className="pressable flex flex-1 items-center justify-center gap-2 rounded-full bg-accent py-3 text-[15px] font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent-deep"
+                >
+                  <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
+                  Voir la fiche ({summary.sections.length} sections)
+                </Link>
+                <ExportPdfButton summary={summary} courseTitle={c.title} />
+              </div>
+            </div>
           )}
         </section>
 
