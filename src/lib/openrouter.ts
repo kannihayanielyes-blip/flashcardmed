@@ -2,6 +2,8 @@
 // Les modèles gratuits changent régulièrement : tout est surchargeable
 // via les variables d'environnement OPENROUTER_* (voir .env.local.example).
 
+import { jsonrepair } from "jsonrepair";
+
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 
 const DEFAULT_GENERATORS = [
@@ -203,7 +205,8 @@ export async function chatWithFallback(
 
 /**
  * Extrait un tableau/objet JSON d'une réponse de modèle
- * (gère les blocs ```json et le texte parasite autour).
+ * (gère les blocs ```json, le texte parasite, et répare les JSON
+ * malformés ou tronqués — fréquent avec les modèles gratuits).
  */
 export function extractJson<T>(raw: string): T {
   const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/);
@@ -212,22 +215,34 @@ export function extractJson<T>(raw: string): T {
   const firstArray = candidate.indexOf("[");
   const firstObject = candidate.indexOf("{");
   let start = -1;
-  let closer = "";
   if (firstArray === -1 && firstObject === -1) {
     throw new Error("Aucun JSON trouvé dans la réponse du modèle");
   } else if (firstArray === -1) {
     start = firstObject;
-    closer = "}";
   } else if (firstObject === -1) {
     start = firstArray;
-    closer = "]";
   } else {
     start = Math.min(firstArray, firstObject);
-    closer = firstArray < firstObject ? "]" : "}";
   }
 
-  const end = candidate.lastIndexOf(closer);
-  if (end <= start) throw new Error("JSON incomplet dans la réponse du modèle");
+  const fragment = candidate.slice(start);
 
-  return JSON.parse(candidate.slice(start, end + 1)) as T;
+  // 1. Parsing strict du fragment jusqu'au dernier crochet/accolade fermant.
+  const closer = fragment[0] === "[" ? "]" : "}";
+  const end = fragment.lastIndexOf(closer);
+  if (end > 0) {
+    try {
+      return JSON.parse(fragment.slice(0, end + 1)) as T;
+    } catch {
+      // Malformé : on tente la réparation ci-dessous.
+    }
+  }
+
+  // 2. Réparation : guillemets non échappés, virgules manquantes,
+  //    JSON tronqué par la limite de tokens, etc.
+  try {
+    return JSON.parse(jsonrepair(fragment)) as T;
+  } catch {
+    throw new Error("JSON illisible dans la réponse du modèle (même après réparation)");
+  }
 }
