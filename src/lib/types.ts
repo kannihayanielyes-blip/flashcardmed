@@ -20,9 +20,22 @@ export interface Course {
   created_at: string;
 }
 
+export interface Chapter {
+  id: string;
+  course_id: string;
+  user_id: string;
+  title: string;
+  order_index: number;
+  start_chunk: number;
+  end_chunk: number;
+  key_points: string[];
+  created_at: string;
+}
+
 export interface Flashcard {
   id: string;
   course_id: string;
+  chapter_id: string | null;
   user_id: string;
   question: string;
   answer: string;
@@ -33,6 +46,7 @@ export interface Flashcard {
 export interface Qcm {
   id: string;
   course_id: string;
+  chapter_id: string | null;
   user_id: string;
   question: string;
   options: string[];
@@ -51,6 +65,7 @@ export interface SummarySection {
 export interface Summary {
   id: string;
   course_id: string;
+  chapter_id: string | null;
   user_id: string;
   intro: string;
   sections: SummarySection[];

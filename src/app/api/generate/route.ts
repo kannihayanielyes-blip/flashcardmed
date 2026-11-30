@@ -13,6 +13,7 @@ import {
   SUMMARY_GENERATOR_SYSTEM,
   SUMMARY_VALIDATOR_SYSTEM,
   courseExcerpt,
+  CHUNK_SIZE,
 } from "@/lib/prompts";
 import type { Course, SummarySection } from "@/lib/types";
 
@@ -50,6 +51,7 @@ export async function POST(request: Request) {
       type?: GenerateType;
       count?: number;
       step?: Step;
+      chapterId?: string; // si fourni, la génération ne lit que ce chapitre
       items?: unknown; // fourni par le client à l'étape "validate"
       generator?: string; // modèle ayant généré (pour l'exclure des validateurs)
     };
@@ -83,7 +85,25 @@ export async function POST(request: Request) {
     }
 
     const c = course as Course;
-    const excerpt = courseExcerpt(c.content ?? "", step === "generate" ? 25000 : 15000);
+
+    // Portée : tout le cours, ou uniquement le texte du chapitre choisi.
+    let scopedContent = c.content ?? "";
+    if (body.chapterId) {
+      const { data: chapter } = await supabase
+        .from("chapters")
+        .select("start_chunk, end_chunk")
+        .eq("id", body.chapterId)
+        .eq("course_id", courseId)
+        .single();
+      if (chapter) {
+        scopedContent = scopedContent.slice(
+          chapter.start_chunk * CHUNK_SIZE,
+          (chapter.end_chunk + 1) * CHUNK_SIZE
+        );
+      }
+    }
+
+    const excerpt = courseExcerpt(scopedContent, step === "generate" ? 25000 : 15000);
     if (excerpt.length < 200) {
       return NextResponse.json(
         { error: "Le texte du cours est trop court pour générer du contenu." },
@@ -195,10 +215,15 @@ export async function POST(request: Request) {
         ? fiche.must_remember.map(String).filter(Boolean)
         : [];
 
-      // Une seule fiche par cours : on remplace l'existante.
-      await supabase.from("summaries").delete().eq("course_id", courseId);
+      // Une seule fiche par (cours, chapitre) : on remplace l'existante.
+      let del = supabase.from("summaries").delete().eq("course_id", courseId);
+      del = body.chapterId
+        ? del.eq("chapter_id", body.chapterId)
+        : del.is("chapter_id", null);
+      await del;
       const { error } = await supabase.from("summaries").insert({
         course_id: courseId,
+        chapter_id: body.chapterId ?? null,
         intro: String(fiche.intro),
         sections,
         must_remember: mustRemember,
@@ -252,6 +277,7 @@ export async function POST(request: Request) {
         .filter((i) => i.question && i.answer)
         .map((i) => ({
           course_id: courseId,
+          chapter_id: body.chapterId ?? null,
           question: String(i.question),
           answer: String(i.answer),
           cross_validated: validatedBy !== null,
@@ -276,6 +302,7 @@ export async function POST(request: Request) {
       )
       .map((i) => ({
         course_id: courseId,
+        chapter_id: body.chapterId ?? null,
         question: String(i.question),
         options: i.options.map(String),
         correct_indices: i.correct_indices

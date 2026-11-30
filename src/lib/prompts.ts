@@ -63,9 +63,47 @@ Ta mission :
 
 Réponds UNIQUEMENT avec l'objet JSON corrigé, sans texte autour.`;
 
+export const CHUNK_ANALYSIS_SYSTEM = `Tu es un assistant qui cartographie un cours de médecine, morceau par morceau.
+On te donne UN morceau du texte d'un cours (les morceaux se suivent dans l'ordre).
+
+Ta mission pour ce morceau :
+1. "title" : le nom du ou des sujets principaux abordés (ex : "Physiopathologie de l'insuffisance cardiaque"). Court et précis. Si le morceau coupe un chapitre en deux, donne quand même le nom du chapitre en cours.
+2. "key_points" : 4 à 8 points clés du morceau — faits, définitions, seuils, mécanismes, classifications EXACTEMENT comme dans le texte. Une ligne par point.
+
+RÈGLE ABSOLUE : tout provient EXCLUSIVEMENT du texte fourni. Aucune connaissance externe, aucune supposition.
+
+Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour :
+{"title": "...", "key_points": ["...", "..."]}`;
+
+export const CHAPTER_MERGE_SYSTEM = `Tu es un professeur qui structure un cours de médecine en chapitres.
+On te donne la liste ordonnée des analyses de chaque morceau du cours (index du morceau, titre, points clés). Les morceaux se suivent dans l'ordre du document.
+
+Ta mission : regrouper les morceaux consécutifs qui parlent du même sujet en CHAPITRES cohérents.
+
+Règles :
+- Les chapitres doivent couvrir tous les morceaux, dans l'ordre, sans trou ni chevauchement : start_chunk/end_chunk forment une partition continue (le premier chapitre commence à 0, chaque chapitre commence là où le précédent s'arrête +1).
+- Un chapitre = un vrai sujet de cours (pas un chapitre par morceau si plusieurs morceaux couvrent le même sujet — fusionne-les).
+- "title" : nom clair du chapitre.
+- "key_points" : 5 à 10 points clés consolidés du chapitre (fusionne les points des morceaux, enlève les doublons, garde les faits exacts — seuils, chiffres, classifications).
+- Vise entre 3 et 12 chapitres selon la taille du cours.
+
+Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour :
+[{"title": "...", "start_chunk": 0, "end_chunk": 2, "key_points": ["..."]}]`;
+
 export function courseExcerpt(content: string, maxChars = 40000): string {
   if (content.length <= maxChars) return content;
   // Coupe à la fin d'une phrase proche de la limite pour éviter de tronquer une notion.
   const cut = content.lastIndexOf(". ", maxChars);
   return content.slice(0, cut > maxChars * 0.5 ? cut + 1 : maxChars);
+}
+
+// ---- Découpage des cours en morceaux (analyse chapitre par chapitre) ----
+export const CHUNK_SIZE = 18000;
+
+export function chunkText(content: string, index: number): string {
+  return content.slice(index * CHUNK_SIZE, (index + 1) * CHUNK_SIZE);
+}
+
+export function totalChunks(content: string): number {
+  return Math.max(1, Math.ceil(content.length / CHUNK_SIZE));
 }

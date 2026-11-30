@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { DEMO_COOKIE } from "@/lib/demo-constants";
-import type { Course, Flashcard, Folder, Qcm, Summary } from "@/lib/types";
+import type { Chapter, Course, Flashcard, Folder, Qcm, Summary } from "@/lib/types";
 
 // Mode démo : activé en se connectant avec test@gmail.com / 0203.
 // Permet d'explorer l'interface sans Supabase ni OpenRouter configurés.
@@ -48,6 +48,7 @@ const cardioFlashcards: Flashcard[] = [
   {
     id: "f1",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Quelle est la définition de l'insuffisance cardiaque ?",
     answer:
@@ -58,6 +59,7 @@ const cardioFlashcards: Flashcard[] = [
   {
     id: "f2",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Quels sont les 4 signes fonctionnels majeurs de l'IC gauche ?",
     answer:
@@ -68,6 +70,7 @@ const cardioFlashcards: Flashcard[] = [
   {
     id: "f3",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Quel est le seuil de FEVG définissant l'IC à FEVG altérée (ICrEF) ?",
     answer: "FEVG ≤ 40 % (HFrEF). Entre 41 et 49 % on parle d'IC à FEVG modérément réduite (HFmrEF), et ≥ 50 % d'IC à FEVG préservée (HFpEF).",
@@ -77,6 +80,7 @@ const cardioFlashcards: Flashcard[] = [
   {
     id: "f4",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Quelles sont les 4 classes de la classification NYHA ?",
     answer:
@@ -87,6 +91,7 @@ const cardioFlashcards: Flashcard[] = [
   {
     id: "f5",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Quels examens biologiques sont clés dans le diagnostic d'IC ?",
     answer:
@@ -97,6 +102,7 @@ const cardioFlashcards: Flashcard[] = [
   {
     id: "f6",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Quelles sont les 4 classes médicamenteuses de référence dans l'ICrEF ?",
     answer:
@@ -110,6 +116,7 @@ const annalesFlashcards: Flashcard[] = [
   {
     id: "fa1",
     course_id: "demo-annales",
+    chapter_id: null,
     user_id: "demo",
     question: "Quels sont les 3 nerfs principaux du membre supérieur ?",
     answer:
@@ -120,6 +127,7 @@ const annalesFlashcards: Flashcard[] = [
   {
     id: "fa2",
     course_id: "demo-annales",
+    chapter_id: null,
     user_id: "demo",
     question: "Que contient le canal carpien ?",
     answer:
@@ -130,6 +138,7 @@ const annalesFlashcards: Flashcard[] = [
   {
     id: "fa3",
     course_id: "demo-annales",
+    chapter_id: null,
     user_id: "demo",
     question: "Quelle artère principale vascularise le membre supérieur ?",
     answer:
@@ -143,6 +152,7 @@ const cardioQcms: Qcm[] = [
   {
     id: "q1",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Concernant l'insuffisance cardiaque à FEVG préservée (HFpEF), quelles propositions sont exactes ?",
     options: [
@@ -161,6 +171,7 @@ const cardioQcms: Qcm[] = [
   {
     id: "q2",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Quels éléments orientent vers une insuffisance cardiaque droite ?",
     options: [
@@ -179,6 +190,7 @@ const cardioQcms: Qcm[] = [
   {
     id: "q3",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Un patient est NYHA III. Cela signifie :",
     options: [
@@ -196,6 +208,7 @@ const cardioQcms: Qcm[] = [
   {
     id: "q4",
     course_id: "demo-course",
+    chapter_id: null,
     user_id: "demo",
     question: "Dans la prise en charge de l'ICrEF, quelles molécules ont prouvé un bénéfice pronostique ?",
     options: [
@@ -217,6 +230,7 @@ const annalesQcms: Qcm[] = [
   {
     id: "qa1",
     course_id: "demo-annales",
+    chapter_id: null,
     user_id: "demo",
     question: "Concernant le plexus brachial, quelles propositions sont exactes ?",
     options: [
@@ -234,6 +248,7 @@ const annalesQcms: Qcm[] = [
   {
     id: "qa2",
     course_id: "demo-annales",
+    chapter_id: null,
     user_id: "demo",
     question: "Le syndrome du canal carpien touche :",
     options: [
@@ -253,6 +268,7 @@ const annalesQcms: Qcm[] = [
 const cardioSummary: Summary = {
   id: "sum1",
   course_id: "demo-course",
+  chapter_id: null,
   user_id: "demo",
   intro:
     "L'insuffisance cardiaque (IC) est l'incapacité du cœur à assurer un débit adapté aux besoins de l'organisme. C'est l'un des items les plus rentables du concours : la classification par la FEVG et les 4 piliers thérapeutiques structurent tout le chapitre.",
@@ -309,6 +325,7 @@ const cardioSummary: Summary = {
 const annalesSummary: Summary = {
   id: "sum2",
   course_id: "demo-annales",
+  chapter_id: null,
   user_id: "demo",
   intro:
     "L'anatomie du membre supérieur est un classique des annales PASS : le plexus brachial, le canal carpien et les rapports vasculo-nerveux concentrent l'essentiel des questions.",
@@ -365,6 +382,86 @@ export const demoQcmsByCourse: Record<string, Qcm[]> = {
 export const demoSummariesByCourse: Record<string, Summary> = {
   "demo-course": cardioSummary,
   "demo-annales": annalesSummary,
+};
+
+export const demoChaptersByCourse: Record<string, Chapter[]> = {
+  "demo-course": [
+    {
+      id: "ch1",
+      course_id: "demo-course",
+      user_id: "demo",
+      title: "Définition et physiopathologie",
+      order_index: 0,
+      start_chunk: 0,
+      end_chunk: 0,
+      key_points: [
+        "IC = débit insuffisant ou pressions de remplissage élevées",
+        "Gauche → stase pulmonaire ; droite → stase systémique",
+        "L'activation SRAA/sympathique aggrave le remodelage",
+      ],
+      created_at: now,
+    },
+    {
+      id: "ch2",
+      course_id: "demo-course",
+      user_id: "demo",
+      title: "Diagnostic et classification",
+      order_index: 1,
+      start_chunk: 1,
+      end_chunk: 1,
+      key_points: [
+        "BNP normal → IC très improbable",
+        "Échographie = examen clé (FEVG + cause)",
+        "FEVG ≤ 40 % = HFrEF · ≥ 50 % = HFpEF",
+        "NYHA I→IV cote la sévérité",
+      ],
+      created_at: now,
+    },
+    {
+      id: "ch3",
+      course_id: "demo-course",
+      user_id: "demo",
+      title: "Traitement",
+      order_index: 2,
+      start_chunk: 2,
+      end_chunk: 2,
+      key_points: [
+        "4 piliers pronostiques : ARNI/IEC + BB + ARM + iSGLT2",
+        "Furosémide = symptomatique uniquement",
+      ],
+      created_at: now,
+    },
+  ],
+  "demo-annales": [
+    {
+      id: "ch4",
+      course_id: "demo-annales",
+      user_id: "demo",
+      title: "Plexus brachial et nerfs",
+      order_index: 0,
+      start_chunk: 0,
+      end_chunk: 0,
+      key_points: [
+        "Racines C5-T1, trajet axillaire",
+        "3 nerfs majeurs : médian, ulnaire, radial",
+      ],
+      created_at: now,
+    },
+    {
+      id: "ch5",
+      course_id: "demo-annales",
+      user_id: "demo",
+      title: "Canal carpien et vascularisation",
+      order_index: 1,
+      start_chunk: 1,
+      end_chunk: 1,
+      key_points: [
+        "Canal carpien = 9 tendons + nerf médian",
+        "Le 5e doigt (ulnaire) est épargné",
+      ],
+      created_at: now,
+    },
+  ],
 };
 
 export function demoCounts() {

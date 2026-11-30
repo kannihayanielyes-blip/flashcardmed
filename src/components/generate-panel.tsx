@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpenCheck, Layers, ListChecks, Loader2, Sparkles } from "lucide-react";
 import { hasDemoCookieClient } from "@/lib/demo-constants";
+import type { Chapter } from "@/lib/types";
 
 type Action = "flashcards" | "qcm" | "summary";
 
@@ -32,14 +33,17 @@ export function GeneratePanel({
   courseId,
   hasContent,
   hasSummary,
+  chapters = [],
 }: {
   courseId: string;
   hasContent: boolean;
   hasSummary: boolean;
+  chapters?: Chapter[];
 }) {
   const router = useRouter();
   const [running, setRunning] = useState<Action | null>(null);
   const [message, setMessage] = useState<{ kind: "error" | "info"; text: string } | null>(null);
+  const [scope, setScope] = useState<string>(""); // "" = tout le cours, sinon chapter id
 
   async function run(action: Action) {
     if (hasDemoCookieClient()) {
@@ -61,6 +65,7 @@ export function GeneratePanel({
           type: action,
           count: action === "qcm" ? 8 : 12,
           step: "generate",
+          ...(scope ? { chapterId: scope } : {}),
         }),
       });
       const gen = await parseApiResponse(res1);
@@ -81,6 +86,7 @@ export function GeneratePanel({
           step: "validate",
           items: gen.items,
           generator: gen.generator,
+          ...(scope ? { chapterId: scope } : {}),
         }),
       });
       const done = await parseApiResponse(res2);
@@ -151,6 +157,25 @@ export function GeneratePanel({
       <p className="mt-1 text-[13px] text-ink-soft">
         Un premier modèle génère, un second vérifie chaque élément contre le cours.
       </p>
+
+      {chapters.length > 0 && (
+        <label className="mt-3 block">
+          <span className="sr-only">Portée de la génération</span>
+          <select
+            value={scope}
+            onChange={(e) => setScope(e.target.value)}
+            disabled={running !== null}
+            className="glass w-full rounded-2xl px-4 py-2.5 text-[14px] font-medium text-ink outline-none focus:ring-2 focus:ring-accent/40"
+          >
+            <option value="">Tout le cours</option>
+            {chapters.map((ch, i) => (
+              <option key={ch.id} value={ch.id}>
+                Chapitre {i + 1} — {ch.title}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
 
       <div className="mt-4 space-y-2">
         {buttons.map((b) => (

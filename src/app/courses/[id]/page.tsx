@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { isDemoMode, demoCourses, demoFlashcardsByCourse, demoQcmsByCourse, demoSummariesByCourse } from "@/lib/demo";
+import { isDemoMode, demoCourses, demoFlashcardsByCourse, demoQcmsByCourse, demoSummariesByCourse, demoChaptersByCourse } from "@/lib/demo";
 import { GeneratePanel } from "@/components/generate-panel";
+import { ChapterSection } from "@/components/chapter-section";
 import { ExportPdfButton } from "@/components/export-pdf-button";
 import { ArrowLeft, BookOpenCheck, Layers, ListChecks } from "lucide-react";
-import type { Course, Flashcard, Qcm, Summary } from "@/lib/types";
+import type { Chapter, Course, Flashcard, Qcm, Summary } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,8 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
   let cards: Flashcard[];
   let qcmList: Qcm[];
   let summary: Summary | null;
+  let chapters: Chapter[];
+  let summarizedChapterIds: string[] = [];
 
   if (demo) {
     const found = demoCourses.find((dc) => dc.id === id);
@@ -25,6 +28,7 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
     cards = demoFlashcardsByCourse[id] ?? [];
     qcmList = demoQcmsByCourse[id] ?? [];
     summary = demoSummariesByCourse[id] ?? null;
+    chapters = demoChaptersByCourse[id] ?? [];
   } else {
     const supabase = await createClient();
     const {
@@ -32,7 +36,7 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
     } = await supabase.auth.getUser();
     if (!user) redirect("/login");
 
-    const [{ data: course }, { data: flashcards }, { data: qcms }, { data: summaries }] =
+    const [{ data: course }, { data: flashcards }, { data: qcms }, { data: summaries }, { data: chapterRows }] =
       await Promise.all([
         supabase.from("courses").select("*").eq("id", id).single(),
         supabase
@@ -49,8 +53,14 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
           .from("summaries")
           .select("*")
           .eq("course_id", id)
+          .is("chapter_id", null)
           .order("created_at", { ascending: false })
           .limit(1),
+        supabase
+          .from("chapters")
+          .select("*")
+          .eq("course_id", id)
+          .order("order_index", { ascending: true }),
       ]);
 
     if (!course) notFound();
@@ -58,6 +68,18 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
     cards = (flashcards ?? []) as Flashcard[];
     qcmList = (qcms ?? []) as Qcm[];
     summary = (summaries?.[0] ?? null) as Summary | null;
+    chapters = (chapterRows ?? []) as Chapter[];
+
+    if (chapters.length > 0) {
+      const { data: chapterSummaries } = await supabase
+        .from("summaries")
+        .select("chapter_id")
+        .eq("course_id", id)
+        .not("chapter_id", "is", null);
+      summarizedChapterIds = (chapterSummaries ?? [])
+        .map((s) => s.chapter_id as string | null)
+        .filter((cid): cid is string => Boolean(cid));
+    }
   }
 
   return (
@@ -124,6 +146,14 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
           )}
         </section>
 
+        {/* Chapitres détectés (frise + points clés) */}
+        <ChapterSection
+          courseId={c.id}
+          chapters={chapters}
+          hasContent={demo || Boolean(c.content && c.content.length > 200)}
+          summarizedChapterIds={summarizedChapterIds}
+        />
+
         {/* Actions de révision */}
         <div className="rise grid grid-cols-2 gap-3">
           <Link
@@ -159,6 +189,7 @@ export default async function CoursePage(props: PageProps<"/courses/[id]">) {
           courseId={c.id}
           hasContent={demo || Boolean(c.content && c.content.length > 200)}
           hasSummary={summary !== null}
+          chapters={chapters}
         />
 
         {/* Aperçu du contenu */}

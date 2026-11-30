@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/courses", "/study", "/api/generate"];
+const PROTECTED_PREFIXES = ["/dashboard", "/courses", "/study", "/api/generate", "/api/chapters"];
 
 export async function proxy(request: NextRequest) {
   // Si Supabase n'est pas encore configuré, on laisse passer :

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { isDemoMode, demoCourses, demoSummariesByCourse } from "@/lib/demo";
+import { isDemoMode, demoCourses, demoSummariesByCourse, demoChaptersByCourse } from "@/lib/demo";
 import { ExportPdfButton } from "@/components/export-pdf-button";
 import { ArrowLeft, BookmarkCheck } from "lucide-react";
 import type { Course, Summary } from "@/lib/types";
@@ -10,16 +10,26 @@ export const dynamic = "force-dynamic";
 
 export default async function FichePage(props: PageProps<"/courses/[id]/fiche">) {
   const { id } = await props.params;
+  const searchParams = await props.searchParams;
+  const chapterParam = searchParams.chapter;
+  const chapterId = Array.isArray(chapterParam) ? chapterParam[0] : chapterParam;
   const demo = await isDemoMode();
 
   let c: Pick<Course, "id" | "title">;
   let summary: Summary | null;
+  let chapterTitle: string | null = null;
 
   if (demo) {
     const found = demoCourses.find((dc) => dc.id === id);
     if (!found) notFound();
     c = found;
-    summary = demoSummariesByCourse[id] ?? null;
+    if (chapterId) {
+      chapterTitle =
+        (demoChaptersByCourse[id] ?? []).find((ch) => ch.id === chapterId)?.title ?? null;
+      summary = null; // pas de fiche par chapitre en mode démo
+    } else {
+      summary = demoSummariesByCourse[id] ?? null;
+    }
   } else {
     const supabase = await createClient();
     const {
@@ -27,18 +37,33 @@ export default async function FichePage(props: PageProps<"/courses/[id]/fiche">)
     } = await supabase.auth.getUser();
     if (!user) redirect("/login");
 
+    let summariesQuery = supabase
+      .from("summaries")
+      .select("*")
+      .eq("course_id", id)
+      .order("created_at", { ascending: false })
+      .limit(1);
+    summariesQuery = chapterId
+      ? summariesQuery.eq("chapter_id", chapterId)
+      : summariesQuery.is("chapter_id", null);
+
     const [{ data: course }, { data: summaries }] = await Promise.all([
       supabase.from("courses").select("id, title").eq("id", id).single(),
-      supabase
-        .from("summaries")
-        .select("*")
-        .eq("course_id", id)
-        .order("created_at", { ascending: false })
-        .limit(1),
+      summariesQuery,
     ]);
     if (!course) notFound();
     c = course as Pick<Course, "id" | "title">;
     summary = (summaries?.[0] ?? null) as Summary | null;
+
+    if (chapterId) {
+      const { data: chapter } = await supabase
+        .from("chapters")
+        .select("title")
+        .eq("id", chapterId)
+        .eq("course_id", id)
+        .single();
+      chapterTitle = chapter?.title ?? null;
+    }
   }
 
   return (
@@ -52,7 +77,7 @@ export default async function FichePage(props: PageProps<"/courses/[id]/fiche">)
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </Link>
         <span className="min-w-0 flex-1 truncate text-[16px] font-semibold tracking-tight">
-          Fiche de synthèse
+          {chapterTitle ? `Fiche — ${chapterTitle}` : "Fiche de synthèse"}
         </span>
         {summary && <ExportPdfButton summary={summary} courseTitle={c.title} full />}
       </header>
@@ -61,8 +86,9 @@ export default async function FichePage(props: PageProps<"/courses/[id]/fiche">)
         {!summary ? (
           <div className="glass rise rounded-[24px] p-6 text-center">
             <p className="text-[15px] text-ink-soft">
-              Pas encore de fiche pour ce cours — retourne sur la page du cours
-              et lance « Générer la fiche de synthèse ».
+              {chapterTitle
+                ? `Pas encore de fiche pour « ${chapterTitle} » — retourne sur la page du cours, sélectionne ce chapitre et lance « Générer la fiche de synthèse ».`
+                : "Pas encore de fiche pour ce cours — retourne sur la page du cours et lance « Générer la fiche de synthèse »."}
             </p>
           </div>
         ) : (
@@ -71,7 +97,9 @@ export default async function FichePage(props: PageProps<"/courses/[id]/fiche">)
               {c.title}
             </h1>
             <p className="mt-1 text-[13px] text-ink-soft">
-              Les 20 % du cours qui couvrent 80 % de l&apos;essentiel
+              {chapterTitle
+                ? `Chapitre : ${chapterTitle} — les 20 % qui couvrent 80 % de l'essentiel`
+                : "Les 20 % du cours qui couvrent 80 % de l'essentiel"}
             </p>
 
             <p className="mt-5 text-[15px] leading-relaxed text-ink-soft">
