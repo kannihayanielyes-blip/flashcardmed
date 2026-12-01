@@ -1,0 +1,1307 @@
+
+
+===== PARTIE : PHYSIOPATHOLOGIE ET DIAGNOSTIC DE L'INSUFFISANCE CARDIAQUE =====
+
+Insuffisance cardiaque aiguë
+(Insuffisance cardiaque congestive)
+Examen complet:
+oct. 2025
+Par
+Nowell M. Fine
+,
+MD, SM
+,
+Libin Cardiovascular Institute, Cumming School of Medicine, University of
+Calgary
+|
+Examen par des pairs réalisé par
+Jonathan G. Howlett
+,
+MD
+,
+Cumming School of Medicine, University of Calgary
+Dernière mise à jour: févr. 2026
+v935852_fr
+Voir l’éducation des patients
+L'insuffisance cardiaque est un syndrome clinique dans lequel le cœur n'est plus en mesure de répondre aux besoins métaboliques du corps en raison d'une anomalie cardiaque structurelle et/ou fonctionnelle, entraînant une réduction du débit cardiaque, une pression de remplissage ventriculaire élevée, ou les deux. L'insuffisance cardiaque aiguë comprend à la fois l'insuffisance cardiaque de nouvelle apparition et l'insuffisance cardiaque aiguë décompensée (une exacerbation de l'insuffisance cardiaque chronique). Dans les deux cas, il existe des signes ou des symptômes progressifs de congestion cardiaque, de bas débit, ou les deux. Une intervention médicale opportune, visant à réduire les symptômes et à traiter la cause, est nécessaire.
+Symptomatologie
+|
+Diagnostic
+|
+Traitement
+|
+Pronostic
+|
+Points clés
+|
+(Voir aussi
+Revue générale de l'insuffisance cardiaque
+.)
+L'insuffisance cardiaque aiguë ne fait pas référence uniquement au moment de la présentation clinique au cours de l'évolution globale de la maladie, mais à l'importance d'une intervention médicale opportune (
+1
+). Elle peut comprendre une insuffisance cardiaque d'apparition nouvelle (de novo) ou une décompensation aiguë d'une insuffisance cardiaque antérieurement diagnostiquée. L'insuffisance cardiaque aiguë est classée phénotypiquement et fait l'objet d'une stratification du risque supplémentaire en fonction de la gravité générale de la maladie, de l'altération de la perfusion ("chaude" versus "froide"), de la présence d'une congestion ("sèche" versus "humide"), et d'autres caractéristiques de la présentation clinique (
+2
+,
+3
+).
+Références générales
+1.
+Mebazaa A, Yilmaz MB, Levy P, et al
+. Recommendations on pre-hospital & early hospital management of acute heart failure: a consensus paper from the Heart Failure Association of the European Society of Cardiology, the European Society of Emergency Medicine and the Society of Academic Emergency Medicine.
+Eur J Heart Fail.
+2015;17(6):544-558. doi:10.1002/ejhf.289
+2.
+Arrigo M, Jessup M, Mullens W, et al
+. Acute heart failure.
+Nat Rev Dis Primers.
+2020;6(1):16. Published 2020 Mar 5. doi:10.1038/s41572-020-0151-7
+3.
+Hollenberg SM, Warner Stevenson L, Ahmad T, et al
+. 2019 ACC Expert Consensus Decision Pathway on Risk Assessment, Management, and Clinical Trajectory of Patients Hospitalized With Heart Failure: A Report of the American College of Cardiology Solution Set Oversight Committee [published correction appears in
+J Am Coll Cardiol.
+2020 Jan 7;75(1):132. doi: 10.1016/j.jacc.2019.11.020.].
+J Am Coll Cardiol.
+2019;74(15):1966-2011. doi:10.1016/j.jacc.2019.08.001
+Symptomatologie de l'insuffisance cardiaque aiguë
+Les manifestations de l'insuffisance cardiaque varient en fonction de la mesure dans laquelle le ventricule gauche (VG) et le ventricule droit (VD) sont initialement affectés. L'insuffisance ventriculaire droite aiguë est discutée séparément.
+Anamnèse
+Dans l'insuffisance ventriculaire gauche,
+les symptômes les plus fréquents sont la dyspnée et la fatigue dues à l'augmentation des pressions veineuses pulmonaires avec ou sans
+œdème pulmonaire
+, et au bas débit cardiaque (au repos ou l'incapacité à augmenter le débit cardiaque à l'effort). La dyspnée peut être d'effort ou survenir au repos, selon la gravité de la maladie. Le
+choc cardiogénique
+, s'il est présent, peut entraîner des anomalies de l'état mental et de la fonction des systèmes d'organes.
+Examen
+L'examen général peut détecter des signes de troubles systémiques ou cardiaques qui causent ou aggravent une insuffisance cardiaque (p. ex.,
+anémie
+,
+hyperthyroïdie
+,
+alcoolisme
+,
+hémochromatose
+,
+fibrillation auriculaire
+avec fréquence rapide,
+insuffisance mitrale
+).
+Une tachycardie et une tachypnée peuvent se produire dans l'insuffisance ventriculaire gauche. La fréquence cardiaque est généralement augmentée en tant que mécanisme compensatoire, mais une bradycardie peut survenir lors d'une décompensation ou s'il existe une bradyarythmie sous-jacente. La pression artérielle peut être élevée, normale ou basse, selon les modifications du débit cardiaque, de l'état volémique et de la résistance vasculaire systémique dues à la maladie sous-jacente, et la réponse compensatoire. Les patients présentant une insuffisance ventriculaire gauche sévère peuvent sembler visiblement dyspnéiques ou cyanosés, hypotendus et confus ou agités du fait de l'hypoxie et de la mauvaise perfusion cérébrale. Certains de ces symptômes moins spécifiques (p. ex., confusion) sont plus fréquents chez les personnes âgées.
+La cyanose centrale (affectant tout le corps, dont les parties chaudes telles que la langue et les muqueuses) reflète une hypoxémie sévère.  La cyanose périphérique des lèvres, des doigts et des orteils reflète un flux sanguin bas avec augmentation de l'extraction de l'oxygène.  Si un massage vigoureux améliore la couleur du lit unguéal, la cyanose peut être périphérique; l’augmentation du flux sanguin local n'améliore pas la couleur si la cyanose est centrale.
+Les
+signes cardiaques
+dans l'insuffisance cardiaque aiguë à fraction d'éjection réduite
+comprennent:
+Choc de pointe diffus, soutenu et déplacé latéralement
+3e (B3) et 4e (B4) bruits audibles et parfois palpables
+Composante pulmonaire accentuée (P2) du 2e bruit cardiaque (B2)
+Ces bruits cardiaques anormaux peuvent également se produire dans l'insuffisance cardiaque avec fraction d'éjection préservée ou dans l'insuffisance cardiaque avec fraction d'éjection modérément réduite. Un souffle pansystolique d'insuffisance mitrale à l'apex peut survenir, en particulier si le ventricule gauche (VG) est significativement dilaté. La distension veineuse jugulaire indique une pression auriculaire droite élevée. Le pouls alternant (un pouls alternant entre des battements forts et faibles) peut accompagner une fonction systolique du VG sévèrement réduite et a historiquement été considéré comme un signe de mauvais pronostic (
+1
+,
+2
+).
+Les
+signes cliniques pulmonaires
+comprennent des crépitements inspiratoires précoces des bases qui ne disparaissent pas en toussant et, en cas d'épanchement pleural, une matité à la percussion et une diminution du murmure vésiculaire aux bases pulmonaires. Des sifflements (wheezing) ou des stridors peuvent être présents en raison de l'inflammation des voies aériennes plus petites résultant d'un œdème pulmonaire, ou en raison de la compression des voies aériennes plus grandes par des structures cardiaques hypertrophiées (c'est-à-dire l'oreillette gauche ou les gros vaisseaux).
+Références pour la symptomatologie
+1.
+Aslanger E, Aggül B, Albayrak DG
+. Pulsus Alternans: Caught in Action.
+Catheter Cardiovasc Interv.
+2025;105(1):270-271. doi:10.1002/ccd.31295
+2.
+Schaefer S, Malloy CR, Schmitz JM, Dehmer GJ
+. Clinical and hemodynamic characteristics of patients with inducible pulsus alternans.
+Am Heart J.
+1988;115(6):1251-1257. doi:10.1016/0002-8703(88)90017-8
+Diagnostic de l'insuffisance cardiaque aiguë
+Anamnèse et examen clinique
+Radiographie thoracique
+Échocardiographie
+Évaluation biologique, incluant des biomarqueurs neurohormonaux tels que les taux de peptide natriurétique cérébral (de type B) (BNP) ou de N-terminal-pro-BNP (NT-pro-BNP)
+Parfois, l'ECG, la scintigraphie cardiaque, l'IRM cardiaque, le cathétérisme cardiaque et d'autres tests pour déterminer l'étiologie et évaluer l'effet sur la fonction des organes cibles
+La symptomatologie (p. ex., dyspnée d'effort ou fatigue, orthopnée, œdème, tachycardie, râles crépitants pulmonaires, présence d'un B3, turgescence des jugulaires) suggère une insuffisance cardiaque mais n'est généralement pas apparente au début. Certains des symptômes similaires peuvent être dus à une
+bronchopneumopathie chronique obstructive (BPCO)
+ou à des
+pneumonies
+récurrentes ou peuvent être attribués par erreur à l'âge ou à une obésité. La suspicion d'insuffisance cardiaque doit être élevée en cas d'antécédent d'
+infarctus du myocarde
+, d'
+HTA
+, de
+troubles valvulaires
+ou de souffles, et doit être modérée chez tout patient âgé ou atteint de
+diabète
+.
+Le bilan doit comprendre une radiographie de thorax, un ECG et un test objectif de la fonction cardiaque, généralement une échocardiographie (voir figure
+Diagnostic de l'insuffisance cardiaque d'apparition aiguë
+). Les examens sanguins, sauf le taux de peptide natriurétique de type B (BNP), ne sont pas utilisés pour le diagnostic mais sont utiles pour identifier la cause et les effets systémiques (
+1
+,
+2
+). De même, les analyses sanguines, incluant l'acide lactique, les électrolytes, la fonction rénale et la fonction hépatique, peuvent identifier les effets sur la perfusion tissulaire et des organes.
+Radiographie thoracique
+Les signes à la radiographie de thorax en faveur d'une insuffisance cardiaque comprennent un élargissement de la silhouette cardiaque, un épanchement pleural, la présence de liquide dans la grande scissure et des lignes horizontales dans la périphérie des bases pulmonaires (stries B de Kerley).  Ces signes témoignent d'une élévation chronique de la pression auriculaire gauche et correspondent à l'épaississement chronique des septa intralobulaires du fait de l'œdème. Une congestion veineuse pulmonaire du lobe supérieur et un œdème interstitiel ou alvéolaire peuvent également être présents.  L'examen attentif de la silhouette cardiaque sur un cliché de profil peut identifier une dilatation des cavités ventriculaires et auriculaires. La radiographie peut également suggérer d'autres diagnostics (p. ex.,
+BPCO
+,
+pneumonie
+,
+fibrose pulmonaire idiopathique
+,
+cancer du poumon
+).
+ECG
+Les signes ECG ne sont pas diagnostiques, mais un ECG anormal, notamment s'il montre un infarctus du myocarde ancien, une hypertrophie ventriculaire gauche, un bloc de branche gauche ou une tachyarythmie (p. ex.,
+fibrillation auriculaire
+rapide), augmente la suspicion d'insuffisance cardiaque et peut aider à en identifier la cause. Une hypertrophie auriculaire gauche ou droite peut être présente. L'hypertrophie ventriculaire gauche peut refléter une dilatation du ventricule gauche, ou bien les voltages peuvent être réduits en cas de dysfonction systolique du ventricule gauche sévère.
+Autre imagerie cardiaque
+L'
+échocardiographie
+peut être utile afin d'évaluer les dimensions cavitaires, la fonction des valvules, la fraction d'éjection du ventricule gauche, les anomalies de la cinétique pariétale, l'existence d'une hypertrophie du ventricule gauche, la fonction diastolique, la pression artérielle pulmonaire, les pressions de remplissage du ventricule gauche et du ventricule droit, le fonctionnement du ventricule droit et un épanchement péricardique.  Les thrombi intracardiaques, les tumeurs et les calcifications des valvules cardiaques, de l'anneau mitral et les anomalies de la paroi aortique peuvent être détectés.  Des troubles de la cinétique segmentaire ou des anomalies localisées du mouvement pariétal suggèrent fortement une
+coronaropathie
+sous-jacente mais peuvent également être en rapport avec des foyers de
+myocardite
+.
+L'échocardiographie Doppler ou Doppler couleur détecte avec précision les valvulopathies et les shunts. L'association de l'évaluation Doppler de l'afflux mitral avec l'imagerie Doppler tissulaire de l'anneau mitral permet d'identifier et de quantifier le dysfonctionnement diastolique du ventricule gauche et les pressions de remplissage du ventricule gauche.
+La mesure de la fraction d'éjection du ventricule gauche permet de distinguer une insuffisance cardiaque avec fraction d'éjection préservée prédominante (fraction d'éjection
+≥
+50%) et une insuffisance cardiaque avec fraction d'éjection réduite (fraction d'éjection
+≤
+40%).  Il est important de souligner à nouveau qu'une insuffisance cardiaque peut être observée avec une fraction d'éjection du ventricule gauche normale.
+L'échocardiographie par speckle-tracking, une mesure de la déformation, est utile pour détecter une dysfonction systolique infraclinique et des profils spécifiques de dysfonctionnement myocardique, et peut fournir des informations utiles sur le profil d'atteinte myocardique de la cardiomyopathie, et donc des informations sur la cause.
+La
+scintigraphie
+peut également permettre d'évaluer la fonction systolique et diastolique, les antécédents d'infarctus du myocarde et une ischémie ou une hibernation myocardiques inductibles. Elle est utilisée le plus souvent pour évaluer la présence et/ou la gravité d'une cardiopathie ischémique et peut également être utilisée pour quantifier la fraction d'éjection du ventricule gauche.
+L'
+IRM cardiaque
+avec imagerie par injection de gadolinium avec étude du rehaussement tardif (également appelée imagerie de la fibrose ou cicatricielle) permet d'évaluer la cause de la maladie myocardique et de détecter une fibrose myocardique focale et diffuse. L'amylose cardiaque, la sarcoïdose, l'hémochromatose et la myocardite sont des causes d'insuffisance cardiaque qui peuvent être détectées ou suspectées sur les résultats de l'IRM cardiaque. Les patients présentant une insuffisance cardiaque aiguë doivent être stabilisés afin de subir une IRM cardiaque, car cet examen nécessite une durée prolongée en position allongée et une apnée coordonnée (ou, dans certains cas, une anesthésie générale avec support ventilatoire).
+Analyses de sang
+Les
+taux plasmatiques de peptide natriurétique cérébral (NP/BNP)
+sont souvent élevés dans l’insuffisance cardiaque; ces signes peuvent être utiles lorsque les signes cliniques ne sont pas clairs ou que d'autres diagnostics (p. ex., BPCO) doivent être éliminés. Ils peuvent être particulièrement utiles en cas d'antécédents de troubles pulmonaires et cardiaques.  Le NT-pro-BNP, une fraction inactive produite par le clivage du pro-BNP, peut être utilisé de la même manière que le BNP. Cependant,
+un taux de BNP normal n'exclut pas le diagnostic d'insuffisance cardiaque,
+en particulier en cas d'insuffisance cardiaque avec fraction d'éjection préservée et/ou d'obésité. Dans l'insuffisance cardiaque avec fraction d'éjection préservée, les taux de BNP tendent à être environ 50% de ceux associés à l'insuffisance cardiaque avec fraction d'éjection réduite (pour un degré similaire de symptômes), et jusqu'à 30% des patients qui ont une insuffisance cardiaque aiguë avec fraction d'éjection préservée ont un taux de BNP inférieur au seuil couramment utilisé de 100 pg/mL (100 ng/L). L'obésité, une comorbidité fréquente dans l'insuffisance cardiaque, est associée à une production réduite de BNP et à une clairance accrue du BNP ce qui provoque une baisse des taux.
+Outre le BNP, les examens sanguins recommandés comprennent la NFS, le dosage de la créatinine, de l'
+urée
+, l'ionogramme sérique (dont magnésium, calcium), de la glycémie, de l'
+albuminémie
+, de la ferritine et le bilan hépatique.  Les tests des fonctions thyroïdiennes sont recommandés en cas de fibrillation auriculaire et chez certains patients, en particulier chez les personnes âgées.
+Autres examens
+L'
+échographie thoracique
+est une méthode non invasive de détection de la congestion pulmonaire en cas d'insuffisance cardiaque. L'artefact en queue de comète échographique sur l'échographie thoracique correspond à la constatation radiographique des lignes B de Kerley.
+La
+coronarographie
+ou la
+coronarographie TDM
+est indiquée en cas de suspicion de
+coronaropathie
+ou lorsque l'étiologie de l'insuffisance cardiaque est incertaine.
+Le
+cathétérisme cardiaque
+avec mesure des pressions intracardiaques (évaluation hémodynamique invasive) peut être utile au diagnostic des cardiomyopathies restrictives et de la péricardite constrictive.  Les mesures hémodynamiques invasives sont également très utiles lorsque le diagnostic d'insuffisance cardiaque est équivoque, en particulier en cas d'insuffisance cardiaque avec fraction d'éjection préservée.  De plus, perturber le fonctionnement du système cardiovasculaire (p. ex., tests d'effort, stimulation volémique, stimulations médicamenteuses [p. ex., nitroglycérine, nitroprussiate]) peut s'avérer très utile lors des tests hémodynamiques invasifs pour diagnostiquer l'insuffisance cardiaque.
+La biopsie endomyocardique est parfois effectuée quand une cardiomyopathie infiltrante ou une myocardite à cellules géantes est fortement suspectée mais ne peut pas être confirmée par l'imagerie non invasive (p. ex., l'IRM cardiaque).
+Références pour le diagnostic
+1.
+McDonagh TA, Metra M, Adamo M, et al
+: 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure: Developed by the Task Force for the diagnosis and treatment of acute and chronic heart failure of the European Society of Cardiology (ESC) with the special contribution of the Heart Failure Association (HFA) of the ESC.
+Eur Heart J
+42(36):3599-3726, 2021. doi: 10.1093/eurheartj/ehab368
+2.
+Heidenreich PA, Bozkurt B, Aguilar D, et al
+: 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: A report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.
+Circulation
+145:e876–e894, 2022, doi: 10.1161/CIR.0000000000001062
+Traitement de l'insuffisance cardiaque aiguë
+Pharmacothérapie
+Support respiratoire et des autres systèmes organiques selon les besoins
+Identification et traitement de la cause
+Parfois, dispositif thérapeutique (p. ex., défibrillateur automatique implantable (DAI), thérapie de resynchronisation cardiaque, support circulatoire mécanique)
+Parfois, transplantation cardiaque
+Soins multidisciplinaires
+Une hospitalisation immédiate est nécessaire chez les patients présentant une insuffisance cardiaque (IC) aiguë ou en aggravation en raison de certains troubles (p. ex.,
+infarctus du myocarde aigu
+,
+fibrillation auriculaire
+avec fréquence ventriculaire très rapide,
+HTA
+sévère,
+insuffisance valvulaire aiguë
+), ainsi que chez les patients présentant un
+œdème pulmonaire
+, des symptômes graves, une IC d'apparition récente ou une IC qui ne répond pas au traitement ambulatoire. Les patients présentant des exacerbations légères d'une insuffisance cardiaque précédemment diagnostiquée peuvent être traités à domicile.
+Le premier objectif est de diagnostiquer et corriger ou traiter la maladie qui a entraîné l'insuffisance cardiaque.
+Les
+objectifs du traitement aigu
+comprennent le soulagement des symptômes et l'amélioration de l'hémodynamique (optimisation de la précharge, équilibre entre la fonction ventriculaire et les besoins en oxygène du myocarde et réduction appropriée de la postcharge); la prévention de l'
+hypokaliémie
+, de la dysfonction rénale et de l'hypotension symptomatique; et la correction de l'activation neurohumorale.
+Le
+traitement pharmacologique
+de l'insuffisance cardiaque aiguë repose principalement sur un traitement décongestionnant par diurétiques, notamment les diurétiques de l'anse (p. ex., furosémide, torsémide, bumétanide) sous forme orale ou intraveineuse. (Voir
+Œdème pulmonaire
+pour une discussion plus détaillée.) L'effet des diurétiques de l'anse peut être renforcé par l'ajout d'autres classes de diurétiques telles que les thiazidiques (p. ex., métolazone). La réduction de la postcharge utilisant à la fois des vasodilatateurs artériels oraux et intraveineux (p. ex., nitroprussiate) peut également être utilisée pour améliorer l'insuffisance cardiaque aiguë. Les vasodilatateurs pulmonaires (p. ex., les dérivés nitrés) peuvent également être utilisés pour réduire les symptômes de congestion en phase aiguë. L'insuffisance cardiaque à bas débit, particulièrement dans le contexte du choc cardiogénique, nécessite souvent un traitement aigu par des agents inotropes intraveineux (p. ex., milrinone, dobutamine). Le traitement de la cause de l'insuffisance cardiaque peut également être indiqué en phase aiguë, notamment pour certaines causes telles que l'ischémie aiguë ou l'arythmie.
+Dans le cas de l'insuffisance cardiaque avec fraction d'éjection réduite en phase aiguë, la thérapie médicale selon les lignes directrices en utilisant un inhibiteur du co-transporteur sodium-glucose 2 (SGLT2), un bêta-bloquant, un antagoniste des récepteurs de l'angiotensine/néprilysine et un antagoniste des récepteurs des minéralocorticoïdes doit être initiée une fois que le patient est stabilisé (
+1
+,
+2
+). Les doses de médicaments sont augmentées rapidement jusqu'aux doses cibles pendant l'hospitalisation et les 6 premières semaines du suivi pour réduire le risque de mortalité et de réadmission. Voir
+Insuffisance cardiaque chronique
+et
+Médicaments de l'insuffisance cardiaque
+pour des informations plus détaillées sur ces médicaments.
+D'autres médicaments, tels que le nésirétide (un peptide natriurétique de type B), le levosimendan (un inotrope sensibilisant le calcium), la vésnarinone (un inotrope qui a plusieurs mécanismes) et l'ibopamine (un agoniste des récepteurs dopaminergiques et adrénergiques), peuvent fournir une amélioration symptomatique ou hémodynamique à court terme mais n'améliorent pas, et dans certains cas peuvent aggraver, les résultats à long terme par rapport à la thérapie standard (dans les essais randomisés, la mortalité était plus élevée avec la
+vesnarinone
+et l'
+ibopamine
+et était similaire avec le nésirétide (
+3
+,
+4
+,
+5
+,
+6
+). La sérélaxine (une forme recombinante de l'hormone de grossesse humaine relaxine-2) a été étudiée, mais les avantages n'ont pas été démontrés dans une grande étude randomisée internationale (
+7
+). L'omécamtiv mécarbil (un activateur oral de la myosine cardiaque) a réduit un critère composite d'événement d'insuffisance cardiaque ou de décès mais n'a pas réduit la mortalité cardiovasculaire globale dans un grand essai randomisé. (
+8
+).
+Voir
+Médicaments de l'insuffisance cardiaque
+pour des informations plus détaillées sur des classes de médicaments spécifiques.
+La
+pression positive dans les voies aériennes
+par canule nasale à haut débit, pression positive continue dans les voies aériennes, pression positive biniveaux dans les voies aériennes, ou intubation endotrachéale réduisent généralement la postcharge ventriculaire gauche en augmentant la pression intrathoracique et en réduisant la pression transmurale du ventricule gauche.
+Traitement des arythmies
+Les troubles du rythme pouvant aggraver l'insuffisance cardiaque, il est important d'identifier et de traiter la cause de toute
+arythmie
+.
+Les électrolytes sont normalisés.
+Les fréquences auriculaire et ventriculaire sont contrôlées.
+Parfois, des médicaments antiarythmiques sont administrés.
+La tachycardie sinusale, une modification compensatrice fréquente dans l'insuffisance cardiaque, disparaît habituellement quand le traitement de l'insuffisance cardiaque est efficace. Si ce n'est pas le cas, des causes associées (p. ex.,
+hyperthyroïdie
+,
+embolies pulmonaires
+, fièvre, anémie, douleur) doivent être recherchées.  Si la tachycardie sinusale persiste malgré la correction des causes, le recours à un bêta-bloqueur, administré en augmentant progressivement les doses peut être utile chez certains patients sélectionnés.  Cependant, abaisser la fréquence cardiaque au moyen d'un bêta-bloqueur peut être préjudiciable en cas d'insuffisance cardiaque avancée avec fraction d'éjection préservée (p. ex., dans la
+cardiomyopathie restrictive
+), car le volume systolique est fixe en raison d'un dysfonctionnement diastolique sévère. Chez ces patients, le débit cardiaque dépend de la fréquence cardiaque et l'abaissement de la fréquence cardiaque peut donc diminuer le débit cardiaque au repos, à l'effort, ou les deux.
+Une
+fibrillation auriculaire
+avec une fréquence ventriculaire non contrôlée doit être traitée; l'objectif de fréquence ventriculaire au repos est généralement
+<
+80 battements/minute. Les bêta-bloqueurs sont le traitement de choix, bien que les inhibiteurs calciques bradycardisants puissent être utilisés avec prudence si la fonction systolique est conservée. L'ajout de digoxine, d'une faible dose d'amiodarone ou d'autres médicaments contrôlant le rythme et/ou la fréquence peut aider certains patients. La régularisation systématique en rythme sinusal et son maintien ne se sont pas révélés supérieurs au contrôle de la fréquence seul dans des essais randomisés (
+9
+).  Cependant, il est préférable de faire cette détermination au cas par cas car certains patients s'améliorent significativement avec la restauration d'un rythme sinusal normal. Si la fibrillation auriculaire rapide ne répond pas aux médicaments, la pose d'un stimulateur cardiaque permanent avec ablation totale ou partielle du nœud auriculoventriculaire, ou d'autres
+procédures d'ablation de la fibrillation auriculaire
+, peut être envisagée pour restaurer un rythme sinusal ou régulier chez certains patients.
+Les
+extrasystoles ventriculaires isolées
+, fréquentes dans l'insuffisance cardiaque, ne nécessitent pas de traitement spécifique, bien que dans de rares cas, des extrasystoles ventriculaires très fréquentes (> 15 000/jour) aient été démontrées comme pouvant déclencher une insuffisance cardiaque (qui s'inverse avec la suppression). Cependant, l'optimisation des traitements de l'insuffisance cardiaque et la correction des troubles hydro-électrolytiques (en particulier potassium et magnésium) réduisent le risque de troubles du rythme ventriculaires.
+Une
+tachycardie ventriculaire
+soutenue qui persiste malgré la correction de la cause (p. ex., potassium ou magnésium bas, ischémie) et un traitement médical optimal de l'insuffisance cardiaque peut exiger un médicament antiarythmique. L'amiodarone, les bêta-bloqueurs et le dofétilide sont les médicaments de choix car d'autres antiarythmiques ont des effets indésirables proarythmiques en cas de dysfonctionnement systolique du ventricule gauche.
+L'
+amiodarone
+augmentant les taux de digoxine et de warfarine, les doses de
+digoxine
+et de
+warfarine
+doivent être diminuées de moitié ou arrêtées. Le taux de
+digoxine
+sérique et l'INR (international normalized ratio) doivent être surveillés régulièrement.  Cependant, une intoxication médicamenteuse peut survenir même à des niveaux thérapeutiques. L'utilisation à long terme de l'
+amiodarone
+pouvant provoquer des effets indésirables, une dose faible est utilisée lorsque cela est possible; on pratique un bilan hépatique et un dosage de la TSH tous les 6 mois.  Si la radiographie de thorax est anormale ou si la dyspnée s’aggrave significativement, on effectue annuellement une radiographie de thorax et des épreuves fonctionnelles respiratoires pour détecter une fibrose pulmonaire. En cas de troubles du rythme ventriculaires soutenus,
+l'amiodarone
+peut être nécessaire; afin de réduire le risque de mort subite, une dose de charge par voie orale est administrée 2 fois/jour pendant 1 à 3 semaines jusqu'à ce que le contrôle du rythme soit suffisant, puis la dose est diminuée en 1 mois jusqu'à une dose d'entretien 1 fois/jour.
+Thérapie par dispositif et assistance circulatoire mécanique
+La thérapie par dispositif, incluant le
+défibrillateur automatique implantable (DAI)
+et la
+thérapie de resynchronisation cardiaque
+(TRC), est principalement utilisée pour l'insuffisance cardiaque chronique. En phase aiguë, cependant, la thérapie de resynchronisation cardiaque peut assurer la prise en charge des symptômes, et tant la thérapie de resynchronisation cardiaque que le !défibrillateur automatique implantable (DAI) peuvent être utilisés dans la prise en charge d'une arythmie réfractaire causant ou exacerbant l'insuffisance cardiaque.
+L'
+ultrafiltration
+(filtration veinoveineuse) peut être utile chez des patients hospitalisés sélectionnés qui ont un syndrome cardio-rénal sévère et une surcharge volémique réfractaire aux diurétiques. Cependant, l'ultrafiltration ne doit pas être utilisée systématiquement car les preuves ne montrent pas clairement de bénéfice clinique à long terme (
+10
+).
+Une
+pompe à ballonnet de contrepulsion intra-aortique
+est utile chez certains patients en insuffisance cardiaque aiguë qui ont de bonnes chances de guérison (p. ex., insuffisance cardiaque aiguë à la suite d'un infarctus du myocarde) ou chez ceux qui ont besoin d'un relais vers une solution plus permanente telle qu'une chirurgie cardiaque (p. ex., pour traiter une valvulopathie sévère ou pour revasculariser une coronaropathie multivaisseaux), un
+dispositif d'assistance du ventricule gauche
+ou une
+transplantation cardiaque
+.
+D'autres formes de soutien circulatoire mécanique temporaire en cas d'insuffisance cardiaque aiguë et de choc cardiogénique comprennent les dispositifs implantés chirurgicalement tels que
+l'oxygénation extracorporelle par membrane
+(ECMO, typiquement avec canulation veino-artérielle chez les patients avec insuffisance cardiaque) et
+les dispositifs d'assistance ventriculaire à flux centrifuge
+qui peuvent soutenir le ventricule gauche, le ventricule droit, ou les deux et peuvent également être associés à un oxygénateur pour fournir un soutien cardiopulmonaire complet. Des dispositifs percutanés tels que des
+dispositifs d'assistance ventriculaire microaxiale intravasculaire
+sont disponibles pour le support du ventricule gauche et du ventricule droit. Le choix des dispositifs de support circulatoire mécanique temporaire est basé principalement sur la disponibilité et l'expérience du centre médical local.
+Pour plus d'informations, voir la
+thérapie par dispositifs pour l'insuffisance cardiaque chronique
+.
+Références pour le traitement
+Pronostic de l'insuffisance cardiaque aiguë
+Généralement, les patients hospitalisés pour insuffisance cardiaque aiguë ont un mauvais pronostic, à moins que la cause ne soit correctible. La survie globale combinée à 5 ans est estimée à 34%, et la survie à 10 ans à 17%, chez les patients après une hospitalisation initiale pour tous les types d'insuffisance cardiaque (
+1
+).
+Référence pour le pronostic
+1.
+Hariharaputhiran S, Peng Y, Ngo L, et al
+. Long-term survival and life expectancy following an acute heart failure hospitalization in Australia and New Zealand.
+Eur J Heart Fail
+. 2022;24(9):1519-1528. doi:10.1002/ejhf.2595
+Points clés
+Évoquer une insuffisance cardiaque aiguë chez les patients présentant une aggravation ou un début récent de dyspnée ou de fatigue à l'effort, d'orthopnée, et/ou d'œdème, en particulier en cas d'antécédents d'infarctus du myocarde, d'hypertension, ou de troubles ou de souffles valvulaires.
+Effectuer une radiographie thoracique, un ECG, un dosage du peptide natriurétique de type B (BNP), une échocardiographie et des examens complémentaires si nécessaire.
+Traiter par un traitement médical conforme aux recommandations, approprié au type d'insuffisance cardiaque, avant la sortie de l'hôpital.
+Le traitement comprend le contrôle des troubles sous-jacents, les médicaments, parfois des dispositifs implantables (thérapie de resynchronisation cardiaque, défibrillateurs automatiques implantables), l'éducation et les modifications du mode de vie.
+TESTEZ VOS CONNAISSANCES
+Take a Quiz!
+Copyright
+© 2026
+Merck & Co., Inc., Rahway, NJ, États-Unis et ses sociétés affiliées. Tous droits réservés.
+À PROPOS DE
+Clause de non-responsabilité
+Cookie Preferences
+Copyright
+© 2026
+Merck & Co., Inc., Rahway, NJ, États-Unis et ses sociétés affiliées. Tous droits réservés.
+
+===== PARTIE : INSUFFISANCE CARDIAQUE CHRONIQUE : TRAITEMENT DE FOND =====
+
+Insuffisance cardiaque chronique
+(Insuffisance cardiaque congestive)
+Examen complet:
+oct. 2025
+Par
+Nowell M. Fine
+,
+MD, SM
+,
+Libin Cardiovascular Institute, Cumming School of Medicine, University of
+Calgary
+|
+Examen par des pairs réalisé par
+Jonathan G. Howlett
+,
+MD
+,
+Cumming School of Medicine, University of Calgary
+Dernière mise à jour: févr. 2026
+v103602453_fr
+Voir l’éducation des patients
+L'insuffisance cardiaque (IC) est un syndrome clinique dans lequel le cœur n'est pas en mesure de répondre aux besoins du corps, qui se manifeste par un bas débit cardiaque, une pression de remplissage ventriculaire élevée, ou les deux. L'insuffisance cardiaque chronique désigne l'état à long terme de ce syndrome clinique. L'insuffisance cardiaque chronique peut être compensée, indiquant un état relativement stable qui peut ou non être symptomatique. Lorsque l'insuffisance cardiaque chronique implique une aggravation aiguë ou subaiguë des symptômes ou de l'hémodynamique, elle devient une insuffisance cardiaque aiguë décompensée. Le diagnostic repose sur l'examen clinique, les analyses de sang et l'imagerie. Le traitement repose sur la prise en charge du mode de vie et des facteurs de risque et sur un traitement médical conforme aux recommandations.
+Symptomatologie
+|
+Diagnostic
+|
+Traitement
+|
+Pronostic
+|
+Points clés
+|
+Multimédia
+|
+En plus des 6,7 millions de personnes aux États-Unis atteintes d'insuffisance cardiaque, environ un tiers de la population adulte court le risque de développer une insuffisance cardiaque, et environ 1 personne sur 4 la développera à un moment de sa vie (
+1
+). La définition, la physiopathologie et les causes de l'insuffisance cardiaque, y compris l'insuffisance cardiaque chronique, sont examinées dans
+Revue générale de l'insuffisance cardiaque
+.
+L'insuffisance cardiaque chronique est classée comme suit (
+2
+):
+A: Risque d'insuffisance cardiaque mais pas d'anomalies structurelles ou fonctionnelles cardiaques ou de symptômes
+B: Anomalies cardiaques structurales ou fonctionnelles mais sans symptôme
+C: Maladie cardiaque structurale avec symptômes
+D: Insuffisance cardiaque réfractaire nécessitant des thérapies avancées ou des soins palliatifs
+L'état fonctionnel du patient aux stades B à D peut être davantage classifié en fonction des symptômes en utilisant le système de
+Classification Fonctionnelle de la New York Heart Association
+. Le type d'insuffisance cardiaque peut être en outre
+classé en fonction de la fraction d'éjection du ventricule gauche
+.
+Références générales
+1.
+Bozkurt B, Ahmad T, Alexander K, et al
+. HF STATS 2024: Heart Failure Epidemiology and Outcomes Statistics An Updated 2024 Report from the Heart Failure Society of America.
+J Card Fail
+. 2025;31(1):66-116. doi:10.1016/j.cardfail.2024.07.001
+2.
+Bozkurt B, Coats AJ, Tsutsui H, et al
+. Universal Definition and Classification of Heart Failure: A Report of the Heart Failure Society of America, Heart Failure Association of the European Society of Cardiology, Japanese Heart Failure Society and Writing Committee of the Universal Definition of Heart Failure.
+J Card Fail
+. Published online March 1, 2021. doi:10.1016/j.cardfail.2021.01.022
+Symptomatologie de l'insuffisance cardiaque chronique
+Les symptômes courants de l'insuffisance cardiaque chronique comprennent la dyspnée d'effort, l'intolérance à l'exercice et l'œdème périphérique (particulièrement aux chevilles et aux pieds) (
+1
+). D'autres symptômes peuvent inclure l'anorexie ou une satiété précoce, des nausées, une présyncope ou une syncope, et une toux ou une respiration sifflante (dans le cadre de l'asthme cardiaque).
+Aux stades précoces ou plus légers, la dyspnée survient pour des degrés variables d'effort. Au fur et à mesure que l'insuffisance cardiaque s'aggrave, la dyspnée peut survenir au repos et la nuit, entraînant parfois une toux nocturne. Une dyspnée survenant immédiatement ou peu après le passage en position allongée et soulagée rapidement par la position assise (orthopnée) est fréquente à mesure que l'insuffisance cardiaque progresse.  Dans la dyspnée paroxystique nocturne, la dyspnée réveille le patient plusieurs heures après qu'il se soit couché et n'est soulagée qu'après qu'il se soit assis pendant 15 à 20 min. Dans l'insuffisance cardiaque sévère, des cycles périodiques de respiration (
+Respiration de Cheyne-Stokes
+— à partir d'une brève période d'apnée, les patients respirent progressivement plus vite et plus profondément, puis plus lentement et moins profondément jusqu'à ce qu'ils deviennent apnéiques et répètent le cycle) — peuvent se produire pendant la journée ou la nuit; la phase soudaine d'hyperpnée peut réveiller le patient. La respiration de Cheyne-Stokes diffère de la dyspnée paroxystique nocturne en ce que la phase hyperpnéique est courte, elle ne dure que 10 à 15 s, mais le cycle réapparaît régulièrement, durant 30 s à 2 min. La dyspnée paroxystique nocturne est associée à une congestion pulmonaire et la respiration de Cheyne-Stokes à un faible débit cardiaque.
+Une réduction sévère du flux sanguin cérébral et une hypoxémie sévère peuvent entraîner une irritabilité chronique et altérer les performances intellectuelles.
+Les troubles respiratoires liés au sommeil, tels que l'
+apnée du sommeil
+(centrale et obstructive), sont fréquents dans l'insuffisance cardiaque et peuvent à la fois aggraver l'insuffisance cardiaque et être aggravés par celle-ci.
+Les
+signes physiques
+spécifiques de l'insuffisance cardiaque comprennent la distension veineuse jugulaire ou les pulsations veineuses jugulaires élevées, un troisième bruit du cœur (B3) ou galop de sommation, un déplacement de l'impulsion apicale dû à une cardiomégalie, et le réflexe hépato-jugulaire (
+1
+). Les signes d'œdème pulmonaire (crépitants, hypoxémie), d'une mauvaise perfusion (extrémités froides, remplissage capillaire retardé), d'une diminution du volume d'éjection (pression différentielle pincée) ou d'une réponse compensatoire (tachycardie, hypertension) peuvent également survenir. Une perte de poids et une cachexie cardiaque peuvent survenir dans l'insuffisance cardiaque avancée.
+Référence pour la symptomatologie
+1.
+Bozkurt B, Coats AJ, Tsutsui H, et al
+. Universal Definition and Classification of Heart Failure: A Report of the Heart Failure Society of America, Heart Failure Association of the European Society of Cardiology, Japanese Heart Failure Society and Writing Committee of the Universal Definition of Heart Failure.
+J Card Fail
+. Published online March 1, 2021. doi:10.1016/j.cardfail.2021.01.022
+Diagnostic de l'insuffisance cardiaque chronique
+Les techniques diagnostiques de l'insuffisance cardiaque sont traitées en détail dans la section
+Insuffisance cardiaque aiguë
+. L'attention portée aux symptômes, au poids, aux imageries en série (p. ex., échocardiographie) et à la mesure des peptides natriurétiques et d'autres biomarqueurs peut aider à orienter le traitement et à identifier une décompensation aiguë.
+Traitement de l'insuffisance cardiaque chronique
+Changements de régime et de style de vie
+Traitement de la cause
+Traitement médicamenteux
+Soins multidisciplinaires
+Parfois, traitement par dispositifs (p. ex., défibrillateur automatique implantable (DAI), thérapie de resynchronisation cardiaque, support circulatoire mécanique)
+Parfois, transplantation cardiaque
+Les
+objectifs du traitement de l'insuffisance cardiaque chronique
+comprennent la correction de l'
+hypertension
+, la prévention de l'
+infarctus du myocarde
+et de la progression de l'
+athérosclérose
+, l'amélioration de la fonction cardiaque, la réduction des hospitalisations, l'amélioration de la qualité de vie et l'allongement de la survie.
+Le traitement comprend des modifications du régime alimentaire et du mode de vie, la prise de
+médicaments
+, des dispositifs et parfois des interventions coronariennes percutanées ou la chirurgie.
+Le traitement est multidisciplinaire et adapté à chaque patient, en fonction des causes, des symptômes et de la réponse aux médicaments, y compris les effets indésirables. Il existe plusieurs thérapies fondées sur des preuves pour l'
+insuffisance cardiaque chronique à fraction d'éjection réduite
+(HFrEF) (
+1
+,
+2
+). Il existe moins de traitements fondés sur des données probantes pour l'
+insuffisance cardiaque chronique avec fraction d'éjection préservée
+(HFpEF), l'
+insuffisance cardiaque chronique avec fraction d’éjection intermédiaire
+et avec fraction d’éjection améliorée (HFmrEF et HRimpEF), et l'
+insuffisance ventriculaire droite
+chronique (
+3
+).
+Médicaments
+Voir
+Médicaments de l'insuffisance cardiaque
+pour des informations détaillées sur les médicaments et classes spécifiques.
+Traitement médical guidé par les recommandations de l'insuffisance cardiaque à fraction d'éjection réduite (HFrEF)
+Le traitement médical guidé par les recommandations comprend des médicaments fondés sur des données probantes dont il a été démontré qu'ils améliorent les résultats cliniques chez les patients atteints d'insuffisance cardiaque. Le traitement médical de l'insuffisance cardiaque chronique avec fraction d'éjection réduite consiste généralement en 4 classes de thérapie fondamentales pour tous les patients, car il a été démontré que toutes les classes réduisent la mortalité (
+1
+,
+2
+,
+4
+). Celles-ci comprennent:
+Bêta-bloquants
+Inhibiteur des récepteurs de l'angiotensine/de la néprilysine (ARNI)
+Antagoniste des récepteurs des minéralocorticoïdes (ARM)
+Inhibiteur du cotransporteur sodium-glucose de type 2 (SGLT2)
+Les doses de médicaments dans ces classes pharmacologiques sont généralement titrées jusqu'à des doses maximales tolérables pour obtenir un bénéfice optimal.
+Les
+bêtabloqueurs
+(p. ex., bisoprolol, carvédilol, métoprolol) réduisent le tonus du système nerveux sympathique et l'activation neurohormonale globale et ont été un pilier du traitement de l'insuffisance cardiaque chronique (
+1
+,
+2
+). Les bêtabloqueurs peuvent également aider à contrôler les arythmies associées à l'insuffisance cardiaque, en plus d'être des agents antiangineux pour les patients atteints de cardiomyopathie ischémique. La réduction de la fréquence cardiaque basale s'est avérée être un marqueur important du pronostic. En raison de leurs effets inotropes négatifs, les bêtabloqueurs sont évités au cours de la phase de décompensation aiguë de l'insuffisance cardiaque; ils sont débutés lorsqu'un patient est stable et bien compensé. Les bêtabloqueurs sont la seule classe fondamentale d'agents pharmacologiques chroniques de l'insuffisance cardiaque qui ont démontré une efficacité uniquement chez les patients qui ont une fraction d'éjection réduite, et non chez les patients qui ont une fraction d'éjection ventriculaire gauche préservée. Dans le cas des patients qui ne tolèrent pas les bêtabloqueurs ou qui atteignent une réduction suboptimale de la fréquence cardiaque au repos (> 77 battements/minute pour ceux en rythme sinusal), l'ivabradine, un inhibiteur du nœud sinusal, peut être utilisée pour réduire la fréquence cardiaque.
+Le traitement par un
+inhibiteur des récepteurs de l'angiotensine/néprilysine
+(sacubitril/valsartan) est la norme pour les patients atteints d'insuffisance cardiaque chronique (
+1
+,
+2
+,
+5
+,
+6
+,
+7
+). Cette combinaison de médicaments est un vasodilatateur puissant et peut induire une hypotension symptomatique. Par conséquent, la prudence est recommandée lors du début ou de l'augmentation de la dose de
+sacubitril/valsartan
+, en particulier chez les patients qui ont une tension artérielle systolique inférieure à 100 mmHg. Le
+sacubitril/valsartan
+a démontré une supériorité en termes de réduction de la mortalité, par rapport aux inhibiteurs de l'enzyme de conversion de l'angiotensine ou aux antagonistes des récepteurs de l'
+angiotensine II
+, bien que les deux classes de médicaments soient toujours utilisées régulièrement, en particulier chez les patients intolérants au
+sacubitril/valsartan
+.
+La spironolactone et l'éplérénone sont des
+antagonistes des récepteurs des minéralocorticoïdes
+utilisés pour le traitement de l'insuffisance cardiaque chronique (
+1
+,
+2
+,
+8
+). Des agents, tels que la finérénone, font l'objet d'investigations dans différentes sous-populations de patients, y compris ceux atteints de diabète significatif et ceux présentant une dysfonction rénale significative. La
+spironolactone
+a un effet diurétique relativement faible, mais épargne le potassium et peut être associée à une hyperkaliémie. Les taux de potassium doivent être surveillés chez les patients lors de l'instauration de la
+spironolactone
+ou lors de l'augmentation de la dose. La
+spironolactone
+peut également être associée à une gynécomastie, et doit être arrêtée si cet effet indésirable se développe. L'
+éplérénone
+a un profil d'effets indésirables plus favorable, notamment une hyperkaliémie et une gynécomastie moins importantes.
+Les
+inhibiteurs du SGLT2
+(p. ex., dapagliflozine, empagliflozine) ont démontré un bénéfice significatif en termes de survie chez les patients atteints d'insuffisance cardiaque, indépendamment de la fraction d'éjection (
+1
+,
+2
+,
+9
+,
+10
+). Ils sont généralement bien tolérés et ont un effet diurétique relativement faible. Initialement développés comme agents hypoglycémiants oraux, ils peuvent réduire la glycémie.
+D'autres thérapies pharmacologiques sont disponibles pour des populations spécifiques de patients atteints d'insuffisance cardiaque chronique, en particulier ceux qui restent symptomatiques malgré des doses optimales des classes de thérapies pharmacologiques fondamentales (
+1
+,
+2
+).
+La digoxine peut être utilisée pour réduire le risque d'hospitalisations pour insuffisance cardiaque chez les patients ayant une fraction d'éjection réduite. La
+digoxine
+est contre-indiquée chez les patients atteints d'une maladie rénale chronique modérée à sévère en raison du risque de toxicité.
+Un traitement diurétique supplémentaire, en particulier les diurétiques de l'anse, est fréquemment utilisé chez les patients ayant des symptômes persistants de congestion, malgré un traitement médical optimal de l'insuffisance cardiaque chronique.
+L'ivabradine peut être utilisée pour contrôler la fréquence cardiaque au repos chez les patients en rythme sinusal qui tolèrent mal les bêtabloqueurs ou qui n'obtiennent pas un contrôle satisfaisant de la fréquence cardiaque au repos avec ceux-ci. L'
+ivabradine
+est un traitement recommandé chez les patients atteints d'insuffisance cardiaque avec fraction d'éjection réduite et une FE < 35% avec une fréquence cardiaque au repos ≥ 70 battements par minute sous traitement bêtabloquant (
+11
+).
+Le vericiguat est un agoniste par voie orale de la guanylate cyclase soluble qui a des effets vasodilatateurs. Il peut être ajouté aux autres traitements de l'insuffisance cardiaque chez les patients présentant une insuffisance cardiaque à fraction d'éjection réduite avec des symptômes persistants et ayant également connu une décompensation aiguë au cours des 6 derniers mois (
+12
+).
+Les vasodilatateurs, sous forme de combinaison de dinitrate d'isosorbide et d'hydralazine, peuvent être utilisés chez les patients présentant des symptômes persistants de congestion, notamment ceux qui ne tolèrent pas les inhibiteurs des récepteurs de l'angiotensine/de la néprilysine (ARNI) ou lorsqu'ils sont contre-indiqués en raison d'une fonction rénale dégradée.
+Les inhibiteurs calciques, les anti-inflammatoires non stéroïdiens, les thiazolidinediones et les antiarythmiques de classe 1C peuvent aggraver l'insuffisance cardiaque et doivent être évités sauf s'il n'existe aucune alternative; les patients qui doivent prendre de tels médicaments doivent être suivis de près.
+Traitement médical de l'insuffisance cardiaque à fraction d'éjection modérément réduite ou améliorée (HRmrEF et HRimpEF)
+En général, l'approche thérapeutique pour l'insuffisance cardiaque avec fraction d'éjection modérément réduite et l'insuffisance cardiaque avec fraction d'éjection améliorée est similaire à celle de l'insuffisance cardiaque avec fraction d'éjection réduite, bien que beaucoup moins de preuves existent en faveur de médicaments ou classes spécifiques (
+1
+,
+2
+). Les diurétiques sont recommandés pour la thérapie anti-congestive. Les inhibiteurs du SGLT2 peuvent être bénéfiques dans la prévention de l'hospitalisation en cas d'insuffisance cardiaque avec fraction d'éjection modérément réduite. Les données directement en faveur du bêtabloquage, de l'inhibition du système rénine-angiotensine et des antagonistes des minéralocorticoïdes manquent et les recommandations sont basées sur des analyses observationnelles ou post hoc.
+Traitement médical de l'insuffisance cardiaque à fraction d'éjection préservée (HRpEF)
+Les thérapies recommandées de l'insuffisance cardiaque à fraction d'éjection préservée incluent les inhibiteurs du SGLT2 pour tous les patients, les diurétiques chez les patients présentant une congestion et des symptômes, et les antagonistes des minéralocorticoïdes et l'inhibition du système rénine-angiotensine pour des groupes de patients sélectionnés (
+1
+,
+2
+,
+13
+). Les comorbidités cardiovasculaires, notamment l'hypertension, la maladie athéroscléreuse et la fibrillation auriculaire doivent être traitées. Comme pour l'insuffisance cardiaque avec fraction d'éjection modérément réduite, les inhibiteurs du SGLT2, les bêtabloqueurs, les inhibiteurs du système rénine-angiotensine et les antagonistes des minéralocorticoïdes peuvent être envisagés.
+Voir
+Médicaments de l'insuffisance cardiaque
+pour des informations plus détaillées sur des classes de médicaments spécifiques.
+Prise en charge de la maladie
+Les
+mesures générales
+, en particulier l'éducation du patient et des aidants, le régime alimentaire et les modifications du mode de vie, sont importantes chez tous les patients insuffisants cardiaques (
+1
+).
+Éducation
+Restriction sodée
+Poids et niveaux de forme appropriés
+Correction des troubles sous-jacents
+L'
+éducation du patient et des aidants
+est essentielle au succès à long terme.  Le patient et sa famille doivent être impliqués dans les choix de traitement. Ils doivent être informés de l'importance de l'observance médicamenteuse, des signes d'alarme d'une exacerbation, et de la manière d'établir une relation de cause à effet (p. ex., augmentation du sel dans l'alimentation avec la prise de poids ou les symptômes).
+De nombreux centres (p. ex., hôpitaux de jour spécialisés) ont intégré des praticiens de différentes disciplines (p. ex., infirmières spécialisées dans l'insuffisance cardiaque, pharmaciens, assistants sociaux, spécialistes de la rééducation) dans des équipes multidisciplinaires ou des programmes de prise en charge ambulatoire de l'insuffisance cardiaque.  Ces approches peuvent améliorer les résultats et réduire les hospitalisations et sont les plus efficaces chez les patients les plus gravement atteints.
+Un
+régime hyposodé
+permet de limiter la rétention liquidienne. Tous les patients doivent éliminer le sel de la préparation des repas et à table et éviter les aliments salés; les plus gravement atteints doivent limiter le sodium à
+<
+2 g/jour en ne consommant que des aliments à faible teneur en sodium (
+1
+,
+2
+).
+Le
+suivi journalier du poids le matin
+permet de détecter précocement l'accumulation de sodium et d'eau (
+1
+,
+2
+). Si le poids augmente de
+>
+2 kg en quelques jours, le patient peut être en mesure d'adapter sa posologie diurétique lui-même, mais si la prise de poids continue ou que des symptômes apparaissent, il doit consulter un médecin.
+La
+prise en charge intensive au cas par cas
+, en particulier par le suivi de l'observance des médicaments et de la fréquence des consultations non programmées chez le médecin ou au service des urgences et des hospitalisations, permet de déterminer quand une intervention est nécessaire (
+1
+,
+2
+). Les infirmières spécialisées dans les soins aux patients insuffisants cardiaques sont précieuses pour l'éducation, le suivi et l'ajustement posologique selon des protocoles prédéfinis.
+Le patient atteint d'athérosclérose ou de diabète doit suivre strictement un régime alimentaire adapté à son affection.  L’obésité peut entraîner et aggrave toujours les symptômes de l’insuffisance cardiaque; les patients doivent atteindre un indice de masse corporelle (IMC) ≤ 30 kg/m
+2
+(idéalement 21 à 25 kg/m
+2
+).
+On encourage la
+pratique d'une activité légère régulière
+(p. ex., marche), adaptée aux symptômes (
+1
+,
+2
+). L’activité évite le déconditionnement musculaire squelettique, qui aggrave l’état fonctionnel; cependant, l'activité ne semble pas améliorer la survie ou réduire les hospitalisations (
+1
+,
+2
+).  Le repos est indiqué au cours des poussées aiguës. La
+rééducation cardiaque
+formelle est utile en cas d'insuffisance cardiaque chronique avec fraction d'éjection réduite et est probablement utile en cas d'insuffisance cardiaque chronique avec fraction d'éjection préservée.
+Les patients doivent être
+vaccinés contre la grippe
+chaque année car la grippe peut déclencher une aggravation de l'insuffisance cardiaque, en particulier chez la personne âgée ou les sujets vivant en institution. Les patients doivent être
+vaccinés contre le SARS-CoV-2
+.
+Si des causes telles que l'HTA, une tachyarythmie persistante, une anémie sévère, une hémochromatose, un diabète non contrôlé, une thyrotoxicose, un béribéri, un trouble de l'usage de l'alcool ou une toxoplasmose sont traitées avec succès, les patients peuvent s'améliorer considérablement.
+L'anémie est fréquente en cas d'insuffisance cardiaque chronique et est souvent multifactorielle. L'anémie est associée à des symptômes plus sévères et à une évolution plus défavorable de l'insuffisance cardiaque; par conséquent les causes réversibles doivent être recherchées et traitées. La
+carence en fer
+est l'une des causes les plus fréquentes d'anémie dans l'insuffisance cardiaque et le traitement substitutif par le fer doit être envisagé une fois que les causes curables telles qu'une perte de sang (gastro-intestinale ou autre) ont été exclues (
+2
+). Le remplacement du fer par voie orale est souvent moins efficace en raison d'une mauvaise absorption et pour d'autres raisons, le remplacement du fer par voie intraveineuse est donc préférable.
+La prise en charge des patients qui présentent une importante infiltration ventriculaire (p. ex., une amylose) s'est considérablement améliorée. Les
+traitements de l'amylose
+ont nettement amélioré le pronostic de nombre de ces patients.
+Traitement par dispositif
+L'utilisation d'un
+défibrillateur automatique implantable (DAI)
+ou d'une
+thérapie de resynchronisation cardiaque
+(CRT) est appropriée chez certains patients.
+Un
+défibrillateur automatique implantable (DAI)
+est recommandé chez les patients dont l'espérance de vie est par ailleurs bonne s'ils présentent une tachycardie ventriculaire symptomatique soutenue ou une fibrillation ventriculaire ou s'ils restent symptomatiques et ont une fraction d'éjection du ventricule gauche de façon persistante
+<
+35% malgré un traitement médical guidé par les recommandations (
+2
+). Les données pour l'utilisation du défibrillateur automatique implantable (DAI) dans l'insuffisance cardiaque avec fraction d'éjection réduite sont plus solides pour la cardiomyopathie ischémique que pour la cardiomyopathie non ischémique. Un essai clinique qui a inclus des patients atteints d'insuffisance cardiaque avec fraction d'éjection réduite avec cardiomyopathie non ischémique n'a démontré aucun bénéfice en termes de mortalité par la mise en place d'un défibrillateur automatique implantable (DAI) préventif (prévention primaire) (
+14
+).
+La
+thérapie de resynchronisation cardiaque
+est un mode de stimulation qui synchronise la contraction du ventricule gauche en stimulant simultanément sa paroi opposée, améliorant ainsi le volume systolique. La thérapie de resynchronisation cardiaque peut soulager les symptômes et réduire les hospitalisations pour insuffisance cardiaque chez les patients qui présentent une insuffisance cardiaque, une fraction d'éjection du ventricule gauche
+<
+35% et un élargissement du complexe QRS avec un aspect de bloc de branche gauche (
+>
+0,15 s; plus le QRS est élargi, plus le bénéfice est important) (
+2
+). De nombreux dispositifs de thérapie de resynchronisation cardiaque (Cardiac Resynchronization Therapy, CRT) intègrent également un défibrillateur automatique implantable (DAI) dans leur mécanisme.
+Un dispositif implantable qui surveille à distance l'hémodynamique invasive (p. ex., pression artérielle pulmonaire) pour guider le traitement peut aider à réduire la fréquence des exacerbations d'insuffisance cardiaque et des hospitalisations chez certains patients (
+4
+,
+15
+).
+Les
+dispositifs d'assistance ventriculaire gauche
+durables ou ambulatoires sont des pompes implantables à plus long terme qui augmentent le débit du ventricule gauche. Ils sont couramment utilisés pour maintenir les patients qui ont une insuffisance cardiaque grave qui attendent une transplantation et sont également utilisés comme "thérapie de destination" (c'est-à-dire comme une solution à long terme ou permanente) chez certains patients qui ne sont pas candidats à une transplantation.
+Chirurgie et procédures percutanées
+La chirurgie peut être indiquée en présence de certains troubles sous-jacents.  La chirurgie en cas d'insuffisance cardiaque avancée doit être effectuée dans un centre spécialisé.
+La fermeture chirurgicale des shunts intracardiaques
+congénitaux
+ou acquis peut être curative.
+Le
+pontage aortocoronarien
+chez les patients présentant un dysfonctionnement systolique du ventricule gauche secondaire à une coronaropathie et une preuve de viabilité myocardique peut être bénéfique (
+1
+,
+2
+); cependant, les patients qui ont des antécédents d'infarctus du myocarde et un myocarde non viable sont moins susceptibles de tirer profit d'un pontage aortocoronarien. Ainsi, la décision de pratiquer une revascularisation chez un patient insuffisant cardiaque qui a une coronaropathie multitronculaire doit être prise au cas par cas.
+Si l'insuffisance cardiaque est principalement due à une
+valvulopathie
+, la réparation ou le remplacement de la valvule doivent être envisagés (
+1
+,
+2
+). Les patients présentant une régurgitation mitrale primitive sont plus susceptibles d'en bénéficier que ceux ayant une régurgitation mitrale secondaire à une dilatation du ventricule gauche, chez qui une mauvaise fonction myocardique est susceptible de persister après l'opération.  Il est préférable d'effectuer la chirurgie avant que la dilatation myocardique et les lésions ne deviennent irréversibles. La procédure de réparation percutanée de la valvule mitrale (aussi appelée réparation transcathéter bout à bout [TEER]), dans laquelle un clip est appliqué pour rapprocher les feuillets mitraux antérieur et postérieur, a montré une réduction de la mortalité et des hospitalisations pour insuffisance cardiaque chez des patients soigneusement sélectionnés présentant une insuffisance cardiaque symptomatique malgré une prise en charge médicale optimale et une insuffisance mitrale modérée à grave ou grave avec préservation de la taille du ventricule gauche (dimension télésystolique ≤ 70 mm) (
+16
+).
+La
+transplantation cardiaque
+est le traitement de choix pour les patients de
+<
+70 ans qui présentent une insuffisance cardiaque sévère réfractaire au traitement médical guidé par les recommandations (
+1
+,
+2
+). Certains patients âgés en bonne santé par ailleurs sont aussi envisagés s'ils répondent à d'autres critères de transplantation.
+Traitement des symptômes persistants de l'insuffisance cardiaque
+La prise en charge peut nécessiter un ajustement lorsque les symptômes persistent malgré le traitement. Les raisons et les mesures appropriées comprennent:
+Persistance d'un trouble sous-jacent (p. ex., hypertension, ischémie ou infarctus, valvulopathie) malgré le traitement: optimiser le traitement du trouble sous-jacent
+Traitement infra-optimal de l'insuffisance cardiaque: intensifier ou optimiser le régime de traitement de l'insuffisance cardiaque
+Inobservance médicamenteuse: stratégies d'observance
+Consommation excessive de sodium alimentaire ou d'alcool: réduction de l'apport en sodium, en alcool ou des deux; orienter vers un diététicien ou un spécialiste en toxicomanie si nécessaire
+Présence d'une affection thyroïdienne non diagnostiquée, d'une anémie ou d'un trouble du rythme surajouté (p. ex., fibrillation auriculaire avec réponse ventriculaire rapide, tachycardie ventriculaire intermittente): rechercher et traiter les troubles non diagnostiqués
+Soins de fin de vie
+Tous les patients et les membres de la famille doivent être informés de la progression de la maladie et du risque de mort subite cardiaque. Pour certains patients, l'amélioration de la qualité de vie est aussi importante que l'augmentation de la durée de vie. Ainsi, il est important de déterminer les volontés des patients en matière de réanimation (p. ex.,
+intubation endotrachéale
+, RCP [réanimation cardiorespiratoire]) si leur état se détériore, en particulier lorsque l'insuffisance cardiaque est déjà sévère.
+Tous les patients doivent être rassurés sur le fait que les symptômes seront soulagés, et ils doivent être encouragés à consulter un médecin rapidement si leurs symptômes changent de manière significative.  Dans les
+soins de fin de vie
+, il est particulièrement important d'impliquer les pharmaciens, les infirmières, les assistants sociaux et le clergé (lorsque cela est désiré), qui peuvent faire partie d'une équipe interdisciplinaire ou d'un programme de prise en charge de la maladie déjà en place.
+Références pour le traitement
+1.
+McDonagh TA, Metra M, Adamo M, et al
+: 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure: Developed by the Task Force for the diagnosis and treatment of acute and chronic heart failure of the European Society of Cardiology (ESC) with the special contribution of the Heart Failure Association (HFA) of the ESC.
+Eur Heart J
+42(36):3599-3726, 2021. doi: 10.1093/eurheartj/ehab368
+2.
+Heidenreich PA, Bozkurt B, Aguilar D, et al
+: 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: A report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.
+Circulation
+145:e895–e1032, 2022, doi: 10.1161/CIR.0000000000001063
+3.
+Shah SJ, Kitzman D, Borlaug B, et al
+: Phenotype-specific treatment of heart failure with preserved ejection fraction: A multiorgan roadmap.
+Circulation
+134(1):73–90, 2016. doi: 10.1161/CIRCULATIONAHA.116.021884
+4.
+Maddox TM, Januzzi JL Jr, Allen LA, et al
+: 2024 ACC Expert Consensus Decision Pathway for Treatment of Heart Failure With Reduced Ejection Fraction: A Report of the American College of Cardiology Solution Set Oversight Committee.
+J Am Coll Cardiol
+83(15):1444–1488, 2024. doi:10.1016/j.jacc.2023.12.024
+5.
+McMurray JJ, Packer M, Desai AS, et al
+: Angiotensin-neprilysin inhibition versus
+enalapril
+in heart failure.
+N Engl J Med
+371(11):993–1004, 2014. doi:10.1056/NEJMoa1409077
+6.
+Solomon SD, McMurray JJ, Anand IS, et al
+: Angiotensin-neprilysin inhibition in heart failure with preserved ejection fraction.
+N Engl J Med
+381:1609–1620, 2019. doi:10.1056/NEJMoa1908655
+7.
+McMurray JJV, Jackson AM, Lam CSP, et al
+: Effects of
+Sacubitril-Valsartan
+Versus
+Valsartan
+in Women Compared With Men With Heart Failure and Preserved Ejection Fraction: Insights From PARAGON-HF.
+Circulation
+141(5):338–351, 2020. doi:10.1161/CIRCULATIONAHA.119.044491
+8.
+Pitt B, Pfeffer MA, Assmann SF, et al
+:
+Spironolactone
+for heart failure with preserved ejection fraction.
+N Engl J Med
+370(15):1383–1392, 2014. doi:10.1056/NEJMoa1313731
+9.
+McMurray JJV, Solomon SD, Inzucchi SE, et al
+:
+Dapagliflozin
+in Patients with Heart Failure and Reduced Ejection Fraction.
+N Engl J Med
+381(21):1995–2008, 2019. doi:10.1056/NEJMoa191130
+10.
+Anker SD, Butler J, Filippatos G, et al
+:
+Empagliflozin
+in Heart Failure with a Preserved Ejection Fraction.
+N Engl J Med
+385(16):1451–1461, 2021. doi:10.1056/NEJMoa2107038
+11.
+Swedberg K, Komajda M, Böhm M, et al
+:
+Ivabradine
+and outcomes in chronic heart failure (SHIFT): a randomised placebo-controlled study.
+Lancet
+376(9744):875–885, 2010. doi:10.1016/S0140-6736(10)61198-1
+12.
+Armstrong PW, Pieske B, Anstrom KJ, et al
+:
+Vericiguat
+in Patients with Heart Failure and Reduced Ejection Fraction.
+N Engl J Med
+382(20):1883–1893, 2020. doi:10.1056/NEJMoa1915928
+13.
+Kittleson MM, Panjrath GS, Amancherla K, et al
+: 2023 ACC Expert Consensus Decision Pathway on Management of Heart Failure With Preserved Ejection Fraction: A Report of the American College of Cardiology Solution Set Oversight Committee.
+J Am Coll Cardiol
+81(18):1835–1878, 2023. doi:10.1016/j.jacc.2023.03.393
+14.
+Kober L, Thune JJ, Nielsen JC, et al
+: Defibrillator implantation in patients with nonischemic systolic heart failure.
+N Engl J Med
+375(13):1221–2130, 2016. doi: 10.1056/NEJMoa1608029
+15.
+Clephas PRD, Radhoe SP, Boersma E, et al
+: Efficacy of pulmonary artery pressure monitoring in patients with chronic heart failure: a meta-analysis of three randomized controlled trials.
+Eur Heart J
+44(37):3658–3668, 2023. doi:10.1093/eurheartj/ehad346
+16.
+Stone GW, Lindenfield J, Abraham WT, et al
+: Transcatheter mitral-valve repair in patients with heart failure.
+N Engl J Med
+379(24):2307–2318, 2018. doi: 10.1056/NEJMoa1806640
+Pronostic de l'insuffisance cardiaque chronique
+L'insuffisance cardiaque implique généralement une détérioration graduelle, interrompue par des épisodes de décompensation sévère, et finalement la mort, bien que l'évolution soit allongée par les thérapies modernes.  Cependant, la mort peut également être subite et inattendue, sans être précédée d'une aggravation des symptômes. La mortalité globale à 1 an des patients atteints d'insuffisance cardiaque chronique est d'environ 7 à 14% (
+1
+,
+2
+,
+3
+).
+Les facteurs spécifiques suggérant un mauvais pronostic comprennent un âge avancé au moment du diagnostic, le sexe masculin, des symptômes de classe III ou IV de la New York Heart Association, une fraction d'éjection < 30%, des hospitalisations fréquentes ou récentes, la présence d'une maladie rénale chronique ou pulmonaire, un diabète, des mesures plus basses de la tolérance à l'exercice (comme la consommation maximale d'oxygène ou la distance de marche en 6 minutes), une élévation des taux de peptides natriurétiques et une hyponatrémie (
+4
+,
+5
+,
+6
+).
+Calculateur clinique
+Score MAGGIC prédisant la survie en insuffisance cardiaque
+Le BNP, le NTproBNP, et les scores de risque tels que le
+Meta-Analysis Global Group in Chronic Heart Failure (MAGGIC) Risk Score
+et le
+Seattle Heart Failure model
+, sont utiles pour prédire le pronostic des patients insuffisants cardiaques en tant que groupe global, bien qu'il y ait une variation significative de la survie entre les individus (
+7
+,
+8
+).
+Références pour le pronostic
+1.
+Crespo-Leiro MG, Anker SD, Maggioni AP, et al
+. European Society of Cardiology Heart Failure Long-Term Registry (ESC-HF-LT): 1-year follow-up outcomes and differences across regions [published correction appears in
+Eur J Heart Fail.
+2017 Mar;19(3):438. doi: 10.1002/ejhf.772].
+Eur J Heart Fail.
+2016;18(6):613-625. doi:10.1002/ejhf.566
+2.
+Jones NR, Roalfe AK, Adoki I, Hobbs FDR, Taylor CJ
+. Survival of patients with chronic heart failure in the community: a systematic review and meta-analysis.
+Eur J Heart Fail.
+2019;21(11):1306-1325. doi:10.1002/ejhf.1594
+3.
+Pongiglione B, Torbica A, Gale CP, Tavazzi L, Vardas P, Maggioni AP
+. Patient, hospital and country-level risk factors of all-cause mortality among patients with chronic heart failure: Prospective international cohort study.
+PLoS One.
+2021;16(5):e0250931. Published 2021 May 10. doi:10.1371/journal.pone.0250931
+4.
+Hollenberg SM, Warner Stevenson L, Ahmad T, et al
+. 2019 ACC Expert Consensus Decision Pathway on Risk Assessment, Management, and Clinical Trajectory of Patients Hospitalized With Heart Failure: A Report of the American College of Cardiology Solution Set Oversight Committee [published correction appears in
+J Am Coll Cardiol
+. 2020 Jan 7;75(1):132. doi: 10.1016/j.jacc.2019.11.020].
+J Am Coll Cardiol.
+2019;74(15):1966-2011. doi:10.1016/j.jacc.2019.08.001
+5.
+Peura JL, Colvin-Adams M, Francis GS, et al
+. Recommendations for the use of mechanical circulatory support: device strategies and patient selection: a scientific statement from the American Heart Association.
+Circulation.
+2012;126(22):2648-2667. doi:10.1161/CIR.0b013e3182769a54
+6.
+Pocock SJ, Wang D, Pfeffer MA, et al
+. Predictors of mortality and morbidity in patients with chronic heart failure.
+Eur Heart J.
+2006;27(1):65-75. doi:10.1093/eurheartj/ehi555
+7.
+Rich JD, Burns J, Freed BH, Maurer MS, Burkhoff D, Shah SJ
+. Meta-Analysis Global Group in Chronic (MAGGIC) Heart Failure Risk Score: Validation of a Simple Tool for the Prediction of Morbidity and Mortality in Heart Failure With Preserved Ejection Fraction.
+J Am Heart Assoc.
+2018;7(20):e009594. doi:10.1161/JAHA.118.009594
+8.
+Levy WC, Mozaffarian D, Linker DT, et al
+. The Seattle Heart Failure Model: prediction of survival in heart failure.
+Circulation.
+2006;113(11):1424-1433. doi:10.1161/CIRCULATIONAHA.105.584102
+Points clés
+L'insuffisance cardiaque chronique touche plus de 6 millions de personnes aux États-Unis.
+L'insuffisance cardiaque chronique est classée en fonction des anomalies structurelles et fonctionnelles ainsi que de la présence et du degré des symptômes.
+Le traitement pharmacologique de l'insuffisance cardiaque chronique à fraction d'éjection réduite implique 4 classes médicamenteuses clés: les bêtabloqueurs, les antagonistes des récepteurs de l'angiotensine/néprilysine, les inhibiteurs du cotransporteur sodium-glucose 2 (SGLT2) et les antagonistes des récepteurs des minéralocorticoïdes.
+Les soins multidisciplinaires et les changements du mode de vie sont des éléments importants du traitement de l'insuffisance cardiaque chronique.
+Les défibrillateurs cardioverteurs implantables et la thérapie de resynchronisation cardiaque sont utilisés chez certains patients.
+TESTEZ VOS CONNAISSANCES
+Take a Quiz!
+Copyright
+© 2026
+Merck & Co., Inc., Rahway, NJ, États-Unis et ses sociétés affiliées. Tous droits réservés.
+À PROPOS DE
+Clause de non-responsabilité
+Cookie Preferences
+Copyright
+© 2026
+Merck & Co., Inc., Rahway, NJ, États-Unis et ses sociétés affiliées. Tous droits réservés.
+
+===== PARTIE : INSUFFISANCE CARDIAQUE AIGUË : PRISE EN CHARGE =====
+
+Insuffisance cardiaque aiguë
+(Insuffisance cardiaque congestive)
+Examen complet:
+oct. 2025
+Par
+Nowell M. Fine
+,
+MD, SM
+,
+Libin Cardiovascular Institute, Cumming School of Medicine, University of
+Calgary
+|
+Examen par des pairs réalisé par
+Jonathan G. Howlett
+,
+MD
+,
+Cumming School of Medicine, University of Calgary
+Dernière mise à jour: févr. 2026
+v935852_fr
+Voir l’éducation des patients
+L'insuffisance cardiaque est un syndrome clinique dans lequel le cœur n'est plus en mesure de répondre aux besoins métaboliques du corps en raison d'une anomalie cardiaque structurelle et/ou fonctionnelle, entraînant une réduction du débit cardiaque, une pression de remplissage ventriculaire élevée, ou les deux. L'insuffisance cardiaque aiguë comprend à la fois l'insuffisance cardiaque de nouvelle apparition et l'insuffisance cardiaque aiguë décompensée (une exacerbation de l'insuffisance cardiaque chronique). Dans les deux cas, il existe des signes ou des symptômes progressifs de congestion cardiaque, de bas débit, ou les deux. Une intervention médicale opportune, visant à réduire les symptômes et à traiter la cause, est nécessaire.
+Symptomatologie
+|
+Diagnostic
+|
+Traitement
+|
+Pronostic
+|
+Points clés
+|
+(Voir aussi
+Revue générale de l'insuffisance cardiaque
+.)
+L'insuffisance cardiaque aiguë ne fait pas référence uniquement au moment de la présentation clinique au cours de l'évolution globale de la maladie, mais à l'importance d'une intervention médicale opportune (
+1
+). Elle peut comprendre une insuffisance cardiaque d'apparition nouvelle (de novo) ou une décompensation aiguë d'une insuffisance cardiaque antérieurement diagnostiquée. L'insuffisance cardiaque aiguë est classée phénotypiquement et fait l'objet d'une stratification du risque supplémentaire en fonction de la gravité générale de la maladie, de l'altération de la perfusion ("chaude" versus "froide"), de la présence d'une congestion ("sèche" versus "humide"), et d'autres caractéristiques de la présentation clinique (
+2
+,
+3
+).
+Références générales
+1.
+Mebazaa A, Yilmaz MB, Levy P, et al
+. Recommendations on pre-hospital & early hospital management of acute heart failure: a consensus paper from the Heart Failure Association of the European Society of Cardiology, the European Society of Emergency Medicine and the Society of Academic Emergency Medicine.
+Eur J Heart Fail.
+2015;17(6):544-558. doi:10.1002/ejhf.289
+2.
+Arrigo M, Jessup M, Mullens W, et al
+. Acute heart failure.
+Nat Rev Dis Primers.
+2020;6(1):16. Published 2020 Mar 5. doi:10.1038/s41572-020-0151-7
+3.
+Hollenberg SM, Warner Stevenson L, Ahmad T, et al
+. 2019 ACC Expert Consensus Decision Pathway on Risk Assessment, Management, and Clinical Trajectory of Patients Hospitalized With Heart Failure: A Report of the American College of Cardiology Solution Set Oversight Committee [published correction appears in
+J Am Coll Cardiol.
+2020 Jan 7;75(1):132. doi: 10.1016/j.jacc.2019.11.020.].
+J Am Coll Cardiol.
+2019;74(15):1966-2011. doi:10.1016/j.jacc.2019.08.001
+Symptomatologie de l'insuffisance cardiaque aiguë
+Les manifestations de l'insuffisance cardiaque varient en fonction de la mesure dans laquelle le ventricule gauche (VG) et le ventricule droit (VD) sont initialement affectés. L'insuffisance ventriculaire droite aiguë est discutée séparément.
+Anamnèse
+Dans l'insuffisance ventriculaire gauche,
+les symptômes les plus fréquents sont la dyspnée et la fatigue dues à l'augmentation des pressions veineuses pulmonaires avec ou sans
+œdème pulmonaire
+, et au bas débit cardiaque (au repos ou l'incapacité à augmenter le débit cardiaque à l'effort). La dyspnée peut être d'effort ou survenir au repos, selon la gravité de la maladie. Le
+choc cardiogénique
+, s'il est présent, peut entraîner des anomalies de l'état mental et de la fonction des systèmes d'organes.
+Examen
+L'examen général peut détecter des signes de troubles systémiques ou cardiaques qui causent ou aggravent une insuffisance cardiaque (p. ex.,
+anémie
+,
+hyperthyroïdie
+,
+alcoolisme
+,
+hémochromatose
+,
+fibrillation auriculaire
+avec fréquence rapide,
+insuffisance mitrale
+).
+Une tachycardie et une tachypnée peuvent se produire dans l'insuffisance ventriculaire gauche. La fréquence cardiaque est généralement augmentée en tant que mécanisme compensatoire, mais une bradycardie peut survenir lors d'une décompensation ou s'il existe une bradyarythmie sous-jacente. La pression artérielle peut être élevée, normale ou basse, selon les modifications du débit cardiaque, de l'état volémique et de la résistance vasculaire systémique dues à la maladie sous-jacente, et la réponse compensatoire. Les patients présentant une insuffisance ventriculaire gauche sévère peuvent sembler visiblement dyspnéiques ou cyanosés, hypotendus et confus ou agités du fait de l'hypoxie et de la mauvaise perfusion cérébrale. Certains de ces symptômes moins spécifiques (p. ex., confusion) sont plus fréquents chez les personnes âgées.
+La cyanose centrale (affectant tout le corps, dont les parties chaudes telles que la langue et les muqueuses) reflète une hypoxémie sévère.  La cyanose périphérique des lèvres, des doigts et des orteils reflète un flux sanguin bas avec augmentation de l'extraction de l'oxygène.  Si un massage vigoureux améliore la couleur du lit unguéal, la cyanose peut être périphérique; l’augmentation du flux sanguin local n'améliore pas la couleur si la cyanose est centrale.
+Les
+signes cardiaques
+dans l'insuffisance cardiaque aiguë à fraction d'éjection réduite
+comprennent:
+Choc de pointe diffus, soutenu et déplacé latéralement
+3e (B3) et 4e (B4) bruits audibles et parfois palpables
+Composante pulmonaire accentuée (P2) du 2e bruit cardiaque (B2)
+Ces bruits cardiaques anormaux peuvent également se produire dans l'insuffisance cardiaque avec fraction d'éjection préservée ou dans l'insuffisance cardiaque avec fraction d'éjection modérément réduite. Un souffle pansystolique d'insuffisance mitrale à l'apex peut survenir, en particulier si le ventricule gauche (VG) est significativement dilaté. La distension veineuse jugulaire indique une pression auriculaire droite élevée. Le pouls alternant (un pouls alternant entre des battements forts et faibles) peut accompagner une fonction systolique du VG sévèrement réduite et a historiquement été considéré comme un signe de mauvais pronostic (
+1
+,
+2
+).
+Les
+signes cliniques pulmonaires
+comprennent des crépitements inspiratoires précoces des bases qui ne disparaissent pas en toussant et, en cas d'épanchement pleural, une matité à la percussion et une diminution du murmure vésiculaire aux bases pulmonaires. Des sifflements (wheezing) ou des stridors peuvent être présents en raison de l'inflammation des voies aériennes plus petites résultant d'un œdème pulmonaire, ou en raison de la compression des voies aériennes plus grandes par des structures cardiaques hypertrophiées (c'est-à-dire l'oreillette gauche ou les gros vaisseaux).
+Références pour la symptomatologie
+1.
+Aslanger E, Aggül B, Albayrak DG
+. Pulsus Alternans: Caught in Action.
+Catheter Cardiovasc Interv.
+2025;105(1):270-271. doi:10.1002/ccd.31295
+2.
+Schaefer S, Malloy CR, Schmitz JM, Dehmer GJ
+. Clinical and hemodynamic characteristics of patients with inducible pulsus alternans.
+Am Heart J.
+1988;115(6):1251-1257. doi:10.1016/0002-8703(88)90017-8
+Diagnostic de l'insuffisance cardiaque aiguë
+Anamnèse et examen clinique
+Radiographie thoracique
+Échocardiographie
+Évaluation biologique, incluant des biomarqueurs neurohormonaux tels que les taux de peptide natriurétique cérébral (de type B) (BNP) ou de N-terminal-pro-BNP (NT-pro-BNP)
+Parfois, l'ECG, la scintigraphie cardiaque, l'IRM cardiaque, le cathétérisme cardiaque et d'autres tests pour déterminer l'étiologie et évaluer l'effet sur la fonction des organes cibles
+La symptomatologie (p. ex., dyspnée d'effort ou fatigue, orthopnée, œdème, tachycardie, râles crépitants pulmonaires, présence d'un B3, turgescence des jugulaires) suggère une insuffisance cardiaque mais n'est généralement pas apparente au début. Certains des symptômes similaires peuvent être dus à une
+bronchopneumopathie chronique obstructive (BPCO)
+ou à des
+pneumonies
+récurrentes ou peuvent être attribués par erreur à l'âge ou à une obésité. La suspicion d'insuffisance cardiaque doit être élevée en cas d'antécédent d'
+infarctus du myocarde
+, d'
+HTA
+, de
+troubles valvulaires
+ou de souffles, et doit être modérée chez tout patient âgé ou atteint de
+diabète
+.
+Le bilan doit comprendre une radiographie de thorax, un ECG et un test objectif de la fonction cardiaque, généralement une échocardiographie (voir figure
+Diagnostic de l'insuffisance cardiaque d'apparition aiguë
+). Les examens sanguins, sauf le taux de peptide natriurétique de type B (BNP), ne sont pas utilisés pour le diagnostic mais sont utiles pour identifier la cause et les effets systémiques (
+1
+,
+2
+). De même, les analyses sanguines, incluant l'acide lactique, les électrolytes, la fonction rénale et la fonction hépatique, peuvent identifier les effets sur la perfusion tissulaire et des organes.
+Radiographie thoracique
+Les signes à la radiographie de thorax en faveur d'une insuffisance cardiaque comprennent un élargissement de la silhouette cardiaque, un épanchement pleural, la présence de liquide dans la grande scissure et des lignes horizontales dans la périphérie des bases pulmonaires (stries B de Kerley).  Ces signes témoignent d'une élévation chronique de la pression auriculaire gauche et correspondent à l'épaississement chronique des septa intralobulaires du fait de l'œdème. Une congestion veineuse pulmonaire du lobe supérieur et un œdème interstitiel ou alvéolaire peuvent également être présents.  L'examen attentif de la silhouette cardiaque sur un cliché de profil peut identifier une dilatation des cavités ventriculaires et auriculaires. La radiographie peut également suggérer d'autres diagnostics (p. ex.,
+BPCO
+,
+pneumonie
+,
+fibrose pulmonaire idiopathique
+,
+cancer du poumon
+).
+ECG
+Les signes ECG ne sont pas diagnostiques, mais un ECG anormal, notamment s'il montre un infarctus du myocarde ancien, une hypertrophie ventriculaire gauche, un bloc de branche gauche ou une tachyarythmie (p. ex.,
+fibrillation auriculaire
+rapide), augmente la suspicion d'insuffisance cardiaque et peut aider à en identifier la cause. Une hypertrophie auriculaire gauche ou droite peut être présente. L'hypertrophie ventriculaire gauche peut refléter une dilatation du ventricule gauche, ou bien les voltages peuvent être réduits en cas de dysfonction systolique du ventricule gauche sévère.
+Autre imagerie cardiaque
+L'
+échocardiographie
+peut être utile afin d'évaluer les dimensions cavitaires, la fonction des valvules, la fraction d'éjection du ventricule gauche, les anomalies de la cinétique pariétale, l'existence d'une hypertrophie du ventricule gauche, la fonction diastolique, la pression artérielle pulmonaire, les pressions de remplissage du ventricule gauche et du ventricule droit, le fonctionnement du ventricule droit et un épanchement péricardique.  Les thrombi intracardiaques, les tumeurs et les calcifications des valvules cardiaques, de l'anneau mitral et les anomalies de la paroi aortique peuvent être détectés.  Des troubles de la cinétique segmentaire ou des anomalies localisées du mouvement pariétal suggèrent fortement une
+coronaropathie
+sous-jacente mais peuvent également être en rapport avec des foyers de
+myocardite
+.
+L'échocardiographie Doppler ou Doppler couleur détecte avec précision les valvulopathies et les shunts. L'association de l'évaluation Doppler de l'afflux mitral avec l'imagerie Doppler tissulaire de l'anneau mitral permet d'identifier et de quantifier le dysfonctionnement diastolique du ventricule gauche et les pressions de remplissage du ventricule gauche.
+La mesure de la fraction d'éjection du ventricule gauche permet de distinguer une insuffisance cardiaque avec fraction d'éjection préservée prédominante (fraction d'éjection
+≥
+50%) et une insuffisance cardiaque avec fraction d'éjection réduite (fraction d'éjection
+≤
+40%).  Il est important de souligner à nouveau qu'une insuffisance cardiaque peut être observée avec une fraction d'éjection du ventricule gauche normale.
+L'échocardiographie par speckle-tracking, une mesure de la déformation, est utile pour détecter une dysfonction systolique infraclinique et des profils spécifiques de dysfonctionnement myocardique, et peut fournir des informations utiles sur le profil d'atteinte myocardique de la cardiomyopathie, et donc des informations sur la cause.
+La
+scintigraphie
+peut également permettre d'évaluer la fonction systolique et diastolique, les antécédents d'infarctus du myocarde et une ischémie ou une hibernation myocardiques inductibles. Elle est utilisée le plus souvent pour évaluer la présence et/ou la gravité d'une cardiopathie ischémique et peut également être utilisée pour quantifier la fraction d'éjection du ventricule gauche.
+L'
+IRM cardiaque
+avec imagerie par injection de gadolinium avec étude du rehaussement tardif (également appelée imagerie de la fibrose ou cicatricielle) permet d'évaluer la cause de la maladie myocardique et de détecter une fibrose myocardique focale et diffuse. L'amylose cardiaque, la sarcoïdose, l'hémochromatose et la myocardite sont des causes d'insuffisance cardiaque qui peuvent être détectées ou suspectées sur les résultats de l'IRM cardiaque. Les patients présentant une insuffisance cardiaque aiguë doivent être stabilisés afin de subir une IRM cardiaque, car cet examen nécessite une durée prolongée en position allongée et une apnée coordonnée (ou, dans certains cas, une anesthésie générale avec support ventilatoire).
+Analyses de sang
+Les
+taux plasmatiques de peptide natriurétique cérébral (NP/BNP)
+sont souvent élevés dans l’insuffisance cardiaque; ces signes peuvent être utiles lorsque les signes cliniques ne sont pas clairs ou que d'autres diagnostics (p. ex., BPCO) doivent être éliminés. Ils peuvent être particulièrement utiles en cas d'antécédents de troubles pulmonaires et cardiaques.  Le NT-pro-BNP, une fraction inactive produite par le clivage du pro-BNP, peut être utilisé de la même manière que le BNP. Cependant,
+un taux de BNP normal n'exclut pas le diagnostic d'insuffisance cardiaque,
+en particulier en cas d'insuffisance cardiaque avec fraction d'éjection préservée et/ou d'obésité. Dans l'insuffisance cardiaque avec fraction d'éjection préservée, les taux de BNP tendent à être environ 50% de ceux associés à l'insuffisance cardiaque avec fraction d'éjection réduite (pour un degré similaire de symptômes), et jusqu'à 30% des patients qui ont une insuffisance cardiaque aiguë avec fraction d'éjection préservée ont un taux de BNP inférieur au seuil couramment utilisé de 100 pg/mL (100 ng/L). L'obésité, une comorbidité fréquente dans l'insuffisance cardiaque, est associée à une production réduite de BNP et à une clairance accrue du BNP ce qui provoque une baisse des taux.
+Outre le BNP, les examens sanguins recommandés comprennent la NFS, le dosage de la créatinine, de l'
+urée
+, l'ionogramme sérique (dont magnésium, calcium), de la glycémie, de l'
+albuminémie
+, de la ferritine et le bilan hépatique.  Les tests des fonctions thyroïdiennes sont recommandés en cas de fibrillation auriculaire et chez certains patients, en particulier chez les personnes âgées.
+Autres examens
+L'
+échographie thoracique
+est une méthode non invasive de détection de la congestion pulmonaire en cas d'insuffisance cardiaque. L'artefact en queue de comète échographique sur l'échographie thoracique correspond à la constatation radiographique des lignes B de Kerley.
+La
+coronarographie
+ou la
+coronarographie TDM
+est indiquée en cas de suspicion de
+coronaropathie
+ou lorsque l'étiologie de l'insuffisance cardiaque est incertaine.
+Le
+cathétérisme cardiaque
+avec mesure des pressions intracardiaques (évaluation hémodynamique invasive) peut être utile au diagnostic des cardiomyopathies restrictives et de la péricardite constrictive.  Les mesures hémodynamiques invasives sont également très utiles lorsque le diagnostic d'insuffisance cardiaque est équivoque, en particulier en cas d'insuffisance cardiaque avec fraction d'éjection préservée.  De plus, perturber le fonctionnement du système cardiovasculaire (p. ex., tests d'effort, stimulation volémique, stimulations médicamenteuses [p. ex., nitroglycérine, nitroprussiate]) peut s'avérer très utile lors des tests hémodynamiques invasifs pour diagnostiquer l'insuffisance cardiaque.
+La biopsie endomyocardique est parfois effectuée quand une cardiomyopathie infiltrante ou une myocardite à cellules géantes est fortement suspectée mais ne peut pas être confirmée par l'imagerie non invasive (p. ex., l'IRM cardiaque).
+Références pour le diagnostic
+1.
+McDonagh TA, Metra M, Adamo M, et al
+: 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure: Developed by the Task Force for the diagnosis and treatment of acute and chronic heart failure of the European Society of Cardiology (ESC) with the special contribution of the Heart Failure Association (HFA) of the ESC.
+Eur Heart J
+42(36):3599-3726, 2021. doi: 10.1093/eurheartj/ehab368
+2.
+Heidenreich PA, Bozkurt B, Aguilar D, et al
+: 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: A report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.
+Circulation
+145:e876–e894, 2022, doi: 10.1161/CIR.0000000000001062
+Traitement de l'insuffisance cardiaque aiguë
+Pharmacothérapie
+Support respiratoire et des autres systèmes organiques selon les besoins
+Identification et traitement de la cause
+Parfois, dispositif thérapeutique (p. ex., défibrillateur automatique implantable (DAI), thérapie de resynchronisation cardiaque, support circulatoire mécanique)
+Parfois, transplantation cardiaque
+Soins multidisciplinaires
+Une hospitalisation immédiate est nécessaire chez les patients présentant une insuffisance cardiaque (IC) aiguë ou en aggravation en raison de certains troubles (p. ex.,
+infarctus du myocarde aigu
+,
+fibrillation auriculaire
+avec fréquence ventriculaire très rapide,
+HTA
+sévère,
+insuffisance valvulaire aiguë
+), ainsi que chez les patients présentant un
+œdème pulmonaire
+, des symptômes graves, une IC d'apparition récente ou une IC qui ne répond pas au traitement ambulatoire. Les patients présentant des exacerbations légères d'une insuffisance cardiaque précédemment diagnostiquée peuvent être traités à domicile.
+Le premier objectif est de diagnostiquer et corriger ou traiter la maladie qui a entraîné l'insuffisance cardiaque.
+Les
+objectifs du traitement aigu
+comprennent le soulagement des symptômes et l'amélioration de l'hémodynamique (optimisation de la précharge, équilibre entre la fonction ventriculaire et les besoins en oxygène du myocarde et réduction appropriée de la postcharge); la prévention de l'
+hypokaliémie
+, de la dysfonction rénale et de l'hypotension symptomatique; et la correction de l'activation neurohumorale.
+Le
+traitement pharmacologique
+de l'insuffisance cardiaque aiguë repose principalement sur un traitement décongestionnant par diurétiques, notamment les diurétiques de l'anse (p. ex., furosémide, torsémide, bumétanide) sous forme orale ou intraveineuse. (Voir
+Œdème pulmonaire
+pour une discussion plus détaillée.) L'effet des diurétiques de l'anse peut être renforcé par l'ajout d'autres classes de diurétiques telles que les thiazidiques (p. ex., métolazone). La réduction de la postcharge utilisant à la fois des vasodilatateurs artériels oraux et intraveineux (p. ex., nitroprussiate) peut également être utilisée pour améliorer l'insuffisance cardiaque aiguë. Les vasodilatateurs pulmonaires (p. ex., les dérivés nitrés) peuvent également être utilisés pour réduire les symptômes de congestion en phase aiguë. L'insuffisance cardiaque à bas débit, particulièrement dans le contexte du choc cardiogénique, nécessite souvent un traitement aigu par des agents inotropes intraveineux (p. ex., milrinone, dobutamine). Le traitement de la cause de l'insuffisance cardiaque peut également être indiqué en phase aiguë, notamment pour certaines causes telles que l'ischémie aiguë ou l'arythmie.
+Dans le cas de l'insuffisance cardiaque avec fraction d'éjection réduite en phase aiguë, la thérapie médicale selon les lignes directrices en utilisant un inhibiteur du co-transporteur sodium-glucose 2 (SGLT2), un bêta-bloquant, un antagoniste des récepteurs de l'angiotensine/néprilysine et un antagoniste des récepteurs des minéralocorticoïdes doit être initiée une fois que le patient est stabilisé (
+1
+,
+2
+). Les doses de médicaments sont augmentées rapidement jusqu'aux doses cibles pendant l'hospitalisation et les 6 premières semaines du suivi pour réduire le risque de mortalité et de réadmission. Voir
+Insuffisance cardiaque chronique
+et
+Médicaments de l'insuffisance cardiaque
+pour des informations plus détaillées sur ces médicaments.
+D'autres médicaments, tels que le nésirétide (un peptide natriurétique de type B), le levosimendan (un inotrope sensibilisant le calcium), la vésnarinone (un inotrope qui a plusieurs mécanismes) et l'ibopamine (un agoniste des récepteurs dopaminergiques et adrénergiques), peuvent fournir une amélioration symptomatique ou hémodynamique à court terme mais n'améliorent pas, et dans certains cas peuvent aggraver, les résultats à long terme par rapport à la thérapie standard (dans les essais randomisés, la mortalité était plus élevée avec la
+vesnarinone
+et l'
+ibopamine
+et était similaire avec le nésirétide (
+3
+,
+4
+,
+5
+,
+6
+). La sérélaxine (une forme recombinante de l'hormone de grossesse humaine relaxine-2) a été étudiée, mais les avantages n'ont pas été démontrés dans une grande étude randomisée internationale (
+7
+). L'omécamtiv mécarbil (un activateur oral de la myosine cardiaque) a réduit un critère composite d'événement d'insuffisance cardiaque ou de décès mais n'a pas réduit la mortalité cardiovasculaire globale dans un grand essai randomisé. (
+8
+).
+Voir
+Médicaments de l'insuffisance cardiaque
+pour des informations plus détaillées sur des classes de médicaments spécifiques.
+La
+pression positive dans les voies aériennes
+par canule nasale à haut débit, pression positive continue dans les voies aériennes, pression positive biniveaux dans les voies aériennes, ou intubation endotrachéale réduisent généralement la postcharge ventriculaire gauche en augmentant la pression intrathoracique et en réduisant la pression transmurale du ventricule gauche.
+Traitement des arythmies
+Les troubles du rythme pouvant aggraver l'insuffisance cardiaque, il est important d'identifier et de traiter la cause de toute
+arythmie
+.
+Les électrolytes sont normalisés.
+Les fréquences auriculaire et ventriculaire sont contrôlées.
+Parfois, des médicaments antiarythmiques sont administrés.
+La tachycardie sinusale, une modification compensatrice fréquente dans l'insuffisance cardiaque, disparaît habituellement quand le traitement de l'insuffisance cardiaque est efficace. Si ce n'est pas le cas, des causes associées (p. ex.,
+hyperthyroïdie
+,
+embolies pulmonaires
+, fièvre, anémie, douleur) doivent être recherchées.  Si la tachycardie sinusale persiste malgré la correction des causes, le recours à un bêta-bloqueur, administré en augmentant progressivement les doses peut être utile chez certains patients sélectionnés.  Cependant, abaisser la fréquence cardiaque au moyen d'un bêta-bloqueur peut être préjudiciable en cas d'insuffisance cardiaque avancée avec fraction d'éjection préservée (p. ex., dans la
+cardiomyopathie restrictive
+), car le volume systolique est fixe en raison d'un dysfonctionnement diastolique sévère. Chez ces patients, le débit cardiaque dépend de la fréquence cardiaque et l'abaissement de la fréquence cardiaque peut donc diminuer le débit cardiaque au repos, à l'effort, ou les deux.
+Une
+fibrillation auriculaire
+avec une fréquence ventriculaire non contrôlée doit être traitée; l'objectif de fréquence ventriculaire au repos est généralement
+<
+80 battements/minute. Les bêta-bloqueurs sont le traitement de choix, bien que les inhibiteurs calciques bradycardisants puissent être utilisés avec prudence si la fonction systolique est conservée. L'ajout de digoxine, d'une faible dose d'amiodarone ou d'autres médicaments contrôlant le rythme et/ou la fréquence peut aider certains patients. La régularisation systématique en rythme sinusal et son maintien ne se sont pas révélés supérieurs au contrôle de la fréquence seul dans des essais randomisés (
+9
+).  Cependant, il est préférable de faire cette détermination au cas par cas car certains patients s'améliorent significativement avec la restauration d'un rythme sinusal normal. Si la fibrillation auriculaire rapide ne répond pas aux médicaments, la pose d'un stimulateur cardiaque permanent avec ablation totale ou partielle du nœud auriculoventriculaire, ou d'autres
+procédures d'ablation de la fibrillation auriculaire
+, peut être envisagée pour restaurer un rythme sinusal ou régulier chez certains patients.
+Les
+extrasystoles ventriculaires isolées
+, fréquentes dans l'insuffisance cardiaque, ne nécessitent pas de traitement spécifique, bien que dans de rares cas, des extrasystoles ventriculaires très fréquentes (> 15 000/jour) aient été démontrées comme pouvant déclencher une insuffisance cardiaque (qui s'inverse avec la suppression). Cependant, l'optimisation des traitements de l'insuffisance cardiaque et la correction des troubles hydro-électrolytiques (en particulier potassium et magnésium) réduisent le risque de troubles du rythme ventriculaires.
+Une
+tachycardie ventriculaire
+soutenue qui persiste malgré la correction de la cause (p. ex., potassium ou magnésium bas, ischémie) et un traitement médical optimal de l'insuffisance cardiaque peut exiger un médicament antiarythmique. L'amiodarone, les bêta-bloqueurs et le dofétilide sont les médicaments de choix car d'autres antiarythmiques ont des effets indésirables proarythmiques en cas de dysfonctionnement systolique du ventricule gauche.
+L'
+amiodarone
+augmentant les taux de digoxine et de warfarine, les doses de
+digoxine
+et de
+warfarine
+doivent être diminuées de moitié ou arrêtées. Le taux de
+digoxine
+sérique et l'INR (international normalized ratio) doivent être surveillés régulièrement.  Cependant, une intoxication médicamenteuse peut survenir même à des niveaux thérapeutiques. L'utilisation à long terme de l'
+amiodarone
+pouvant provoquer des effets indésirables, une dose faible est utilisée lorsque cela est possible; on pratique un bilan hépatique et un dosage de la TSH tous les 6 mois.  Si la radiographie de thorax est anormale ou si la dyspnée s’aggrave significativement, on effectue annuellement une radiographie de thorax et des épreuves fonctionnelles respiratoires pour détecter une fibrose pulmonaire. En cas de troubles du rythme ventriculaires soutenus,
+l'amiodarone
+peut être nécessaire; afin de réduire le risque de mort subite, une dose de charge par voie orale est administrée 2 fois/jour pendant 1 à 3 semaines jusqu'à ce que le contrôle du rythme soit suffisant, puis la dose est diminuée en 1 mois jusqu'à une dose d'entretien 1 fois/jour.
+Thérapie par dispositif et assistance circulatoire mécanique
+La thérapie par dispositif, incluant le
+défibrillateur automatique implantable (DAI)
+et la
+thérapie de resynchronisation cardiaque
+(TRC), est principalement utilisée pour l'insuffisance cardiaque chronique. En phase aiguë, cependant, la thérapie de resynchronisation cardiaque peut assurer la prise en charge des symptômes, et tant la thérapie de resynchronisation cardiaque que le !défibrillateur automatique implantable (DAI) peuvent être utilisés dans la prise en charge d'une arythmie réfractaire causant ou exacerbant l'insuffisance cardiaque.
+L'
+ultrafiltration
+(filtration veinoveineuse) peut être utile chez des patients hospitalisés sélectionnés qui ont un syndrome cardio-rénal sévère et une surcharge volémique réfractaire aux diurétiques. Cependant, l'ultrafiltration ne doit pas être utilisée systématiquement car les preuves ne montrent pas clairement de bénéfice clinique à long terme (
+10
+).
+Une
+pompe à ballonnet de contrepulsion intra-aortique
+est utile chez certains patients en insuffisance cardiaque aiguë qui ont de bonnes chances de guérison (p. ex., insuffisance cardiaque aiguë à la suite d'un infarctus du myocarde) ou chez ceux qui ont besoin d'un relais vers une solution plus permanente telle qu'une chirurgie cardiaque (p. ex., pour traiter une valvulopathie sévère ou pour revasculariser une coronaropathie multivaisseaux), un
+dispositif d'assistance du ventricule gauche
+ou une
+transplantation cardiaque
+.
+D'autres formes de soutien circulatoire mécanique temporaire en cas d'insuffisance cardiaque aiguë et de choc cardiogénique comprennent les dispositifs implantés chirurgicalement tels que
+l'oxygénation extracorporelle par membrane
+(ECMO, typiquement avec canulation veino-artérielle chez les patients avec insuffisance cardiaque) et
+les dispositifs d'assistance ventriculaire à flux centrifuge
+qui peuvent soutenir le ventricule gauche, le ventricule droit, ou les deux et peuvent également être associés à un oxygénateur pour fournir un soutien cardiopulmonaire complet. Des dispositifs percutanés tels que des
+dispositifs d'assistance ventriculaire microaxiale intravasculaire
+sont disponibles pour le support du ventricule gauche et du ventricule droit. Le choix des dispositifs de support circulatoire mécanique temporaire est basé principalement sur la disponibilité et l'expérience du centre médical local.
+Pour plus d'informations, voir la
+thérapie par dispositifs pour l'insuffisance cardiaque chronique
+.
+Références pour le traitement
+Pronostic de l'insuffisance cardiaque aiguë
+Généralement, les patients hospitalisés pour insuffisance cardiaque aiguë ont un mauvais pronostic, à moins que la cause ne soit correctible. La survie globale combinée à 5 ans est estimée à 34%, et la survie à 10 ans à 17%, chez les patients après une hospitalisation initiale pour tous les types d'insuffisance cardiaque (
+1
+).
+Référence pour le pronostic
+1.
+Hariharaputhiran S, Peng Y, Ngo L, et al
+. Long-term survival and life expectancy following an acute heart failure hospitalization in Australia and New Zealand.
+Eur J Heart Fail
+. 2022;24(9):1519-1528. doi:10.1002/ejhf.2595
+Points clés
+Évoquer une insuffisance cardiaque aiguë chez les patients présentant une aggravation ou un début récent de dyspnée ou de fatigue à l'effort, d'orthopnée, et/ou d'œdème, en particulier en cas d'antécédents d'infarctus du myocarde, d'hypertension, ou de troubles ou de souffles valvulaires.
+Effectuer une radiographie thoracique, un ECG, un dosage du peptide natriurétique de type B (BNP), une échocardiographie et des examens complémentaires si nécessaire.
+Traiter par un traitement médical conforme aux recommandations, approprié au type d'insuffisance cardiaque, avant la sortie de l'hôpital.
+Le traitement comprend le contrôle des troubles sous-jacents, les médicaments, parfois des dispositifs implantables (thérapie de resynchronisation cardiaque, défibrillateurs automatiques implantables), l'éducation et les modifications du mode de vie.
+TESTEZ VOS CONNAISSANCES
+Take a Quiz!
+Copyright
+© 2026
+Merck & Co., Inc., Rahway, NJ, États-Unis et ses sociétés affiliées. Tous droits réservés.
+À PROPOS DE
+Clause de non-responsabilité
+Cookie Preferences
+Copyright
+© 2026
+Merck & Co., Inc., Rahway, NJ, États-Unis et ses sociétés affiliées. Tous droits réservés.

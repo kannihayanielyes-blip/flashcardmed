@@ -76,19 +76,18 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour :
 {"title": "...", "key_points": ["...", "..."]}`;
 
 export const CHAPTER_MERGE_SYSTEM = `Tu es un professeur qui structure un cours de médecine en chapitres.
-On te donne la liste ordonnée des analyses de chaque morceau du cours (index du morceau, titre, points clés). Les morceaux se suivent dans l'ordre du document.
+On te donne la liste ordonnée des morceaux du cours (index du morceau + titre du sujet abordé). Les morceaux se suivent dans l'ordre du document.
 
 Ta mission : regrouper les morceaux consécutifs qui parlent du même sujet en CHAPITRES cohérents.
 
 Règles :
 - Les chapitres doivent couvrir tous les morceaux, dans l'ordre, sans trou ni chevauchement : start_chunk/end_chunk forment une partition continue (le premier chapitre commence à 0, chaque chapitre commence là où le précédent s'arrête +1).
 - Un chapitre = un vrai sujet de cours (pas un chapitre par morceau si plusieurs morceaux couvrent le même sujet — fusionne-les).
-- "title" : nom clair du chapitre.
-- "key_points" : 5 à 10 points clés consolidés du chapitre (fusionne les points des morceaux, enlève les doublons, garde les faits exacts — seuils, chiffres, classifications).
+- "title" : nom clair et précis du chapitre.
 - Vise entre 3 et 12 chapitres selon la taille du cours.
 
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour :
-[{"title": "...", "start_chunk": 0, "end_chunk": 2, "key_points": ["..."]}]`;
+[{"title": "...", "start_chunk": 0, "end_chunk": 2}]`;
 
 export function courseExcerpt(content: string, maxChars = 40000): string {
   if (content.length <= maxChars) return content;

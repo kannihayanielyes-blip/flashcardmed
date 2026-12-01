@@ -21,7 +21,6 @@ interface ChapterDraft {
   title: string;
   start_chunk: number;
   end_chunk: number;
-  key_points: string[];
 }
 
 export async function POST(request: Request) {
@@ -79,8 +78,11 @@ export async function POST(request: Request) {
           },
         ],
         temperature: 0.2,
-        maxTokens: 1200,
+        // 1600 pour éviter les JSON tronqués quand le morceau est dense.
+        maxTokens: 1600,
         reasoningEffort: "low",
+        // 2 tentatives max (24 s × 2) pour rester sous la limite Vercel de 60 s.
+        timeoutMs: 24000,
       });
 
       const analysis = extractJson<ChunkAnalysis>(result.content);
@@ -107,24 +109,23 @@ export async function POST(request: Request) {
       );
     }
 
-    const listing = chunks
-      .map(
-        (c, i) =>
-          `Morceau ${i} : « ${c.title} » — points : ${c.key_points.slice(0, 6).join(" ; ")}`
-      )
-      .join("\n");
+    const listing = chunks.map((c, i) => `Morceau ${i} : « ${c.title} »`).join("\n");
 
+    // La fusion ne sort QUE les frontières + titres (réponse minuscule =
+    // rapide, sous la limite Vercel). Les points clés de chaque chapitre
+    // sont assemblés mécaniquement depuis les analyses des morceaux.
     const merged = await chatWithFallback(generatorModels(), {
       messages: [
         { role: "system", content: CHAPTER_MERGE_SYSTEM },
         {
           role: "user",
-          content: `Le cours comporte ${chunks.length} morceaux (index 0 à ${chunks.length - 1}). Voici leurs analyses :\n\n${listing}`,
+          content: `Le cours comporte ${chunks.length} morceaux (index 0 à ${chunks.length - 1}). Voici leurs sujets :\n\n${listing}`,
         },
       ],
       temperature: 0.2,
-      maxTokens: 4000,
-      reasoningEffort: "low",
+      maxTokens: 800,
+      reasoningEffort: "none",
+      timeoutMs: 24000,
     });
 
     let drafts = extractJson<ChapterDraft[]>(merged.content);
@@ -139,7 +140,6 @@ export async function POST(request: Request) {
         title: String(d.title),
         start_chunk: Math.max(0, Math.min(Math.round(d.start_chunk), chunks.length - 1)),
         end_chunk: Math.max(0, Math.min(Math.round(d.end_chunk ?? d.start_chunk), chunks.length - 1)),
-        key_points: Array.isArray(d.key_points) ? d.key_points.map(String).filter(Boolean) : [],
       }))
       .sort((a, b) => a.start_chunk - b.start_chunk);
 
@@ -154,18 +154,35 @@ export async function POST(request: Request) {
       sanitized[sanitized.length - 1].end_chunk = chunks.length - 1;
     }
 
+    // Points clés du chapitre = union des points de ses morceaux
+    // (dédoublonnés, 8 max), sans nouvel appel IA.
+    const rows = sanitized.map((ch, i) => {
+      const seen = new Set<string>();
+      const key_points: string[] = [];
+      for (let c = ch.start_chunk; c <= ch.end_chunk && key_points.length < 8; c++) {
+        for (const p of chunks[c]?.key_points ?? []) {
+          const k = p.trim().toLowerCase();
+          if (p.trim() && !seen.has(k)) {
+            seen.add(k);
+            key_points.push(p.trim());
+            if (key_points.length >= 8) break;
+          }
+        }
+      }
+      return {
+        course_id: body.courseId,
+        title: ch.title,
+        order_index: i,
+        start_chunk: ch.start_chunk,
+        end_chunk: ch.end_chunk,
+        key_points,
+      };
+    });
+
     // Remplace les anciens chapitres (les cartes liées aux anciens chapitres
     // sont supprimées en cascade ; les cartes globales sont conservées).
     await supabase.from("chapters").delete().eq("course_id", body.courseId);
 
-    const rows = sanitized.map((ch, i) => ({
-      course_id: body.courseId,
-      title: ch.title,
-      order_index: i,
-      start_chunk: ch.start_chunk,
-      end_chunk: ch.end_chunk,
-      key_points: ch.key_points,
-    }));
     const { data: inserted, error } = await supabase
       .from("chapters")
       .insert(rows)

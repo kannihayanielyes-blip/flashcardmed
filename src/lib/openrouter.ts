@@ -194,8 +194,13 @@ export async function chatWithFallback(
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       errors.push(`${model}: ${msg}`);
-      // Clé absente : inutile d'essayer les autres modèles.
-      if (err instanceof OpenRouterError && !err.status) throw err;
+      // Clé absente : inutile d'essayer les autres modèles. Les autres
+      // erreurs sans statut (réponse vide, timeout) → modèle suivant.
+      if (
+        err instanceof OpenRouterError &&
+        err.message.includes("Clé OpenRouter manquante")
+      )
+        throw err;
     }
   }
   throw new OpenRouterError(

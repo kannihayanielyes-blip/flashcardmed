@@ -23,6 +23,39 @@ async function parseApiResponse(res: Response) {
   }
 }
 
+// Les modèles gratuits ont des pics de saturation : 3 essais espacés
+// de 6 s avant d'abandonner un morceau.
+async function analyzeWithRetry(courseId: string, chunkIndex: number) {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) {
+      await new Promise((r) => setTimeout(r, 6000));
+    }
+    try {
+      return await analyzeChunk(courseId, chunkIndex);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr;
+}
+
+async function analyzeChunk(courseId: string, chunkIndex: number) {
+  const res = await fetch("/api/chapters", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ courseId, chunkIndex, step: "analyze" }),
+  });
+  const data = await parseApiResponse(res);
+  if (!res.ok) throw new Error(data.error ?? "L'analyse a échoué");
+  return data as {
+    chunkIndex: number;
+    totalChunks: number;
+    title: string;
+    key_points: string[];
+  };
+}
+
 export function ChapterSection({
   courseId,
   chapters,
@@ -44,31 +77,37 @@ export function ChapterSection({
     setError(null);
     setProgress("Préparation de l'analyse…");
     try {
-      const analyses: ChunkAnalysis[] = [];
-      let total = 1;
+      // Premier appel pour connaître le nombre de morceaux
+      const first = await analyzeWithRetry(courseId, 0);
+      const total = first.totalChunks;
+      const analyses: (ChunkAnalysis | null)[] = new Array(total).fill(null);
+      analyses[0] = { title: first.title, key_points: first.key_points };
+      setProgress(`Analyse du cours… 1/${total}`);
 
-      // Un appel par morceau : un gros PDF peut faire 40+ morceaux,
-      // chaque appel reste sous la limite de temps de Vercel.
-      for (let i = 0; i < total; i++) {
-        setProgress(
-          `Analyse du cours… morceau ${i + 1}${total > 1 ? `/${total}` : ""}`
-        );
-        const res = await fetch("/api/chapters", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ courseId, chunkIndex: i, step: "analyze" }),
-        });
-        const data = await parseApiResponse(res);
-        if (!res.ok) throw new Error(data.error ?? "L'analyse a échoué");
-        total = data.totalChunks as number;
-        analyses.push({ title: data.title, key_points: data.key_points });
+      // Les morceaux restants sont analysés 2 par 2 (plus rapide sur les
+      // gros PDF) avec une seconde chance par morceau en cas d'échec.
+      let analyzed = 1;
+      let next = 1;
+      async function worker() {
+        while (next < total) {
+          const i = next++;
+          const a = await analyzeWithRetry(courseId, i);
+          analyses[i] = { title: a.title, key_points: a.key_points };
+          analyzed++;
+          setProgress(`Analyse du cours… ${analyzed}/${total}`);
+        }
       }
+      await Promise.all([worker(), worker()]);
+
+      const finalAnalyses = analyses.filter(
+        (a): a is ChunkAnalysis => a !== null
+      );
 
       setProgress("Fusion en chapitres…");
       const res2 = await fetch("/api/chapters", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ courseId, step: "finalize", chunks: analyses }),
+        body: JSON.stringify({ courseId, step: "finalize", chunks: finalAnalyses }),
       });
       const done = await parseApiResponse(res2);
       if (!res2.ok) throw new Error(done.error ?? "La fusion a échoué");
